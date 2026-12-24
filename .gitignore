@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+
+# Claves y datos privados: nunca en el repositorio
+.env*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.key
+*.sql
