@@ -1,0 +1,6 @@
+import './portada.js'
+import './bordes.js'
+import './afinador.js'
+import './metronomo.js'
+import './acordes.js'
+import './temas.js'
