@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitas de Akogi</title>
+<link rel="icon" href="/web/img/icono.png">
+<link rel="stylesheet" href="/web/estilo.css">
+<style>
+.barra select, .mandos-mapa select { height: 44px; padding: 0 12px; border: 2px solid var(--tinta); border-radius: 12px; background: none; color: inherit; font: inherit; font-weight: 600 }
+.actividad { padding: 24px var(--margen) 0; background: var(--cielo) }
+.actividad h1 { font-variant-numeric: tabular-nums }
+.actividad p { max-width: 38em }
+.barras { display: flex; align-items: flex-end; gap: 3px; height: 200px; margin-top: 32px }
+.barras i { flex: 1; min-height: 2px; background: var(--tinta) }
+.barras i:hover { background: #fff }
+.eje { display: flex; justify-content: space-between; margin: 0 calc(var(--margen) * -1); padding: 8px var(--margen); background: var(--tinta); color: #fff; font-size: .9rem; font-variant-numeric: tabular-nums }
+.listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px clamp(32px, 5vw, 72px); padding: 64px var(--margen); background: var(--papel) }
+.listas h2, .lado h2 { font-size: 1.6rem }
+.listas td, .lado td { width: 1%; text-align: right; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums }
+.listas tbody th, .lado tbody th { width: auto; font-weight: 400; overflow-wrap: anywhere; background: linear-gradient(#79a8df55 0 0) left / var(--parte) 100% no-repeat }
+.listas .barras { height: 110px; margin-top: 20px }
+.calor { padding: 64px var(--margen); background: #fff }
+.calor > p { max-width: 38em; margin-top: 12px }
+.mandos-mapa { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 24px 0 }
+.mandos-mapa label { display: flex; align-items: center; gap: 10px; font-weight: 600 }
+.mapa-calor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: 40px; align-items: start }
+.mapa-calor.telefono { grid-template-columns: minmax(0, 394px) minmax(240px, 420px) }
+.marco { overflow: hidden }
+.marco iframe { display: block; border: 2px solid var(--tinta); border-radius: 12px; transform-origin: 0 0 }
+.lado h2 + table { margin-bottom: 40px }
+.aviso-panel { padding: 24px var(--margen); background: var(--coral); font-weight: 600 }
+[hidden] { display: none !important }
+@media (max-width: 860px) { .mapa-calor, .mapa-calor.telefono { grid-template-columns: minmax(0, 1fr) } }
+</style>
+</head>
+<body>
+<header class="barra">
+<span class="logo">Visitas de Akogi</span>
+<select id="dias" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select>
+</header>
+<p class="aviso-panel" role="status" id="aviso">Cargando…</p>
+<main id="todo" hidden>
+<section class="actividad">
+<h1 id="total"></h1>
+<p>Páginas vistas. Cada persona cuenta una vez por página cada 8 horas.</p>
+<div class="barras" id="porDia" role="img"></div>
+<div class="eje"><span id="desde"></span><span id="hasta"></span></div>
+</section>
+<section class="listas" id="listas">
+<div><h2>Horas del día</h2><div class="barras" id="porHora" role="img"></div><div class="eje" style="margin:0;padding:8px 12px"><span>0 h</span><span>12 h</span><span>23 h</span></div></div>
+</section>
+<section class="calor">
+<h2>Mapa de calor</h2>
+<p>Cuántas personas han pulsado cada cosa, sumando los cuatro idiomas. Si cambias una página, elige un periodo posterior al cambio.</p>
+<div class="mandos-mapa">
+<label>Página <select id="pagina"></select></label>
+<label>Pantalla <select id="medida"><option value="movil">Teléfono</option><option value="escritorio">Ordenador</option></select></label>
+</div>
+<div class="mapa-calor">
+<div class="marco"><iframe id="web" title="Página con el mapa de calor"></iframe></div>
+<div class="lado">
+<h2>Lo más pulsado</h2><table><tbody id="toques"></tbody></table>
+<h2>Hasta dónde bajan</h2><table><tbody id="bajadas"></tbody></table>
+</div>
+</div>
+</section>
+</main>
+<script type="module">
+// Cualquiera puede enviar textos a GoatCounter: aquí se escriben siempre con textContent, nunca como HTML.
+const PAGINAS = { inicio: 'Inicio', tuner: 'Afinador', metronome: 'Metrónomo', chords: 'Acordes', privacy: 'Privacidad', 'delete-account': 'Eliminar cuenta', support: 'Ayuda' }
+const PANTALLAS = { phone: 'Teléfono', tablet: 'Tableta', desktop: 'Ordenador', desktophd: 'Ordenador, pantalla grande', unknown: 'Desconocida' }
+const LISTAS = { paginas: 'Páginas', toprefs: 'De dónde llegan', locations: 'Países', sizes: 'Pantallas', systems: 'Sistemas', browsers: 'Navegadores' }
+const TAMANOS = { movil: [390, 780], escritorio: [1280, 800] }
+const DIBUJOS = { svg: 'Dibujo', img: 'Imagen', table: 'Tabla', section: 'Fondo de la sección', article: 'Texto', header: 'Fondo de la cabecera', footer: 'Fondo del pie', input: 'Control' }
+const $ = (id) => document.getElementById(id)
+const paises = new Intl.DisplayNames('es', { type: 'region' })
+const numero = (n) => n.toLocaleString('es')
+const fecha = (dia) => new Date(`${dia}T12:00`).toLocaleDateString('es', { day: 'numeric', month: 'long' })
+let datos
+
+const crear = (etiqueta, texto) => Object.assign(document.createElement(etiqueta), { textContent: texto })
+
+function rellenar(cuerpo, filas, vacio, max = Math.max(...filas.map(([, n]) => n))) {
+  cuerpo.replaceChildren(...(filas.length ? filas : [[vacio, null]]).map(([nombre, n, texto]) => {
+    const fila = document.createElement('tr')
+    const titulo = crear('th', nombre)
+    titulo.scope = 'row'
+    titulo.style.setProperty('--parte', n ? `${(n / max) * 100}%` : '0')
+    fila.append(titulo, ...(n === null ? [] : [crear('td', texto ?? numero(n))]))
+    return fila
+  }))
+}
+
+function barras(caja, valores, nombre) {
+  const max = Math.max(1, ...valores.map(([, n]) => n))
+  caja.ariaLabel = nombre
+  caja.replaceChildren(...valores.map(([titulo, n]) => {
+    const barra = document.createElement('i')
+    barra.style.height = `${(n / max) * 100}%`
+    barra.title = `${titulo}: ${numero(n)}`
+    return barra
+  }))
+}
+
+const nombrePagina = (ruta) => {
+  const partes = ruta.split('/').filter(Boolean)
+  const idioma = ['es', 'pt', 'ja'].includes(partes[0]) ? partes.shift() : 'en'
+  return `${PAGINAS[partes[0] ?? 'inicio'] ?? ruta} (${idioma})`
+}
+const nombrePais = ({ id, name }) => (/^[A-Z]{2}$/.test(id) ? paises.of(id) : name || 'Desconocido')
+
+function actividad() {
+  const { dias, horas, paginas, detalle } = datos
+  $('total').textContent = numero(dias.reduce((suma, d) => suma + d.n, 0))
+  barras($('porDia'), dias.map((d) => [fecha(d.dia), d.n]), 'Páginas vistas por día')
+  barras($('porHora'), horas.map((n, h) => [`${h} h`, n]), 'Páginas vistas por hora')
+  $('desde').textContent = fecha(dias[0].dia)
+  $('hasta').textContent = 'Hoy'
+  const filas = {
+    paginas: paginas.map((p) => [nombrePagina(p.ruta), p.n]),
+    toprefs: detalle.toprefs?.map((r) => [r.name || 'Directo o sin datos', r.count]),
+    locations: detalle.locations?.map((l) => [nombrePais(l), l.count]),
+    sizes: detalle.sizes?.filter((s) => s.count).map((s) => [PANTALLAS[s.id] ?? s.id, s.count]),
+    systems: detalle.systems?.map((s) => [s.name || 'Desconocido', s.count]),
+    browsers: detalle.browsers?.map((b) => [b.name || 'Desconocido', b.count]),
+  }
+  for (const [id, titulo] of Object.entries(LISTAS)) {
+    if (!$(id)) {
+      const bloque = document.createElement('div')
+      const tabla = document.createElement('table')
+      tabla.append(Object.assign(document.createElement('tbody'), { id }))
+      bloque.append(crear('h2', titulo), tabla)
+      $('listas').append(bloque)
+    }
+    rellenar($(id), filas[id] ?? [], 'Todavía no hay visitas')
+  }
+}
+
+const deAqui = (lista) => lista.filter((x) => x.pagina === $('pagina').value && x.medida === $('medida').value)
+
+function calor() {
+  const doc = $('web').contentDocument
+  if (!datos || !doc?.body) return
+  doc.getElementById('calor')?.remove()
+  for (const hijo of doc.body.children) hijo.inert = true
+  const capa = Object.assign(doc.createElement('div'), { id: 'calor' })
+  capa.style.cssText = `position:absolute;left:0;top:0;z-index:9;width:100%;height:${doc.documentElement.scrollHeight}px;overflow:hidden;pointer-events:none`
+  const toques = deAqui(datos.toques).sort((a, b) => b.n - a.n)
+  const max = toques[0]?.n
+  const { scrollX, scrollY } = $('web').contentWindow
+  const filas = toques.map(({ valor, titulo, n }) => {
+    const el = valor.split('.').reduce((padre, i) => padre?.children[i], doc.body)
+    const nombre = el && (DIBUJOS[el.localName] ?? (el.ariaLabel || el.textContent.trim().replace(/\s+/g, ' ')))
+    if (!el) return [`${titulo || valor} (ya no está)`, n]
+    const caja = el.getBoundingClientRect()
+    if (caja.width) {
+      const ancho = Math.min(caja.width, 260) + 50
+      const alto = Math.min(caja.height, 120) + 50
+      const mancha = doc.createElement('div')
+      const tono = 230 * (1 - n / max)
+      mancha.style.cssText = `position:absolute;left:${caja.x + scrollX + caja.width / 2 - ancho / 2}px;top:${caja.y + scrollY + caja.height / 2 - alto / 2}px;width:${ancho}px;height:${alto}px;display:grid;place-items:center;background:radial-gradient(closest-side,hsl(${tono} 95% 50%/.85),hsl(${tono} 95% 50%/.5) 55%,transparent)`
+      const cifra = Object.assign(doc.createElement('b'), { textContent: numero(n) })
+      cifra.style.cssText = 'padding:2px 9px;border-radius:9px;background:#121620;color:#fff;font:700 15px/1.4 Instrument,sans-serif'
+      mancha.append(cifra)
+      capa.append(mancha)
+    }
+    return [nombre, n]
+  })
+  // Las más pulsadas, encima.
+  capa.replaceChildren(...[...capa.children].reverse())
+  doc.body.append(capa)
+  rellenar($('toques'), filas.slice(0, 15), 'Nadie ha pulsado nada en este periodo')
+
+  const bajadas = deAqui(datos.bajadas)
+  const todos = bajadas.reduce((suma, b) => suma + b.n, 0)
+  const llegan = (cuarto) => bajadas.reduce((suma, b) => suma + (b.valor >= cuarto ? b.n : 0), 0)
+  rellenar(
+    $('bajadas'),
+    todos ? [[50, 'La mitad'], [75, 'Tres cuartos'], [100, 'El final']].map(([c, nombre]) => [nombre, llegan(c), `${Math.round((llegan(c) / todos) * 100)} %`]) : [],
+    'Todavía no hay datos',
+    todos,
+  )
+}
+
+function encajar() {
+  const [ancho, alto] = TAMANOS[$('medida').value]
+  $('web').closest('.mapa-calor').classList.toggle('telefono', $('medida').value === 'movil')
+  const escala = Math.min(1, $('web').parentElement.clientWidth / (ancho + 4))
+  Object.assign($('web').style, { width: `${ancho + 4}px`, height: `${alto + 4}px`, transform: `scale(${escala})` })
+  $('web').parentElement.style.height = `${(alto + 4) * escala}px`
+}
+
+function abrir() {
+  encajar()
+  const pagina = $('pagina').value
+  $('web').src = `/web/es/${pagina === 'inicio' ? '' : `${pagina}/`}`
+}
+
+async function cargar() {
+  $('aviso').hidden = false
+  $('aviso').textContent = 'Cargando…'
+  const respuesta = await fetch(`/datos?dias=${$('dias').value}`).then((r) => r.json(), () => ({ error: 'El panel está cerrado. Ejecuta node panel.mjs y recarga la página.' }))
+  $('aviso').hidden = !respuesta.error
+  if (respuesta.error) return ($('aviso').textContent = respuesta.error)
+  datos = respuesta
+  $('todo').hidden = false
+  actividad()
+  if ($('web').src) calor()
+  else abrir()
+}
+
+$('pagina').append(...Object.entries(PAGINAS).map(([id, nombre]) => new Option(nombre, id)))
+$('dias').addEventListener('change', cargar)
+$('pagina').addEventListener('change', abrir)
+$('medida').addEventListener('change', abrir)
+$('web').addEventListener('load', () => $('web').contentDocument.fonts.ready.then(calor))
+addEventListener('resize', encajar)
+cargar()
+</script>
+</body>
+</html>
