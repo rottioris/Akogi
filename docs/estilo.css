@@ -126,6 +126,8 @@ button { cursor: pointer }
 .metronomo .demo > svg { width: 100%; max-height: 330px }
 .caja { fill: var(--tinta) }
 .ventana { fill: #2b3247 }
+.tempos { fill: #b9c4d8; stroke: none; font: 600 15px Instrument, sans-serif; font-variant-numeric: tabular-nums }
+.tempos path { stroke: #b9c4d8; stroke-width: 2 }
 .pendulo { transform-origin: 200px 372px }
 .varilla { fill: var(--papel); stroke: var(--papel); stroke-width: 5; stroke-linecap: round }
 .pesa { fill: var(--oro) }
