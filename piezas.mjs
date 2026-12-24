@@ -66,11 +66,20 @@ ${escala}
 </div>`
 }
 
+/** Tempos de 40 a 240, a la altura en la que queda la pesa: el número a un lado y su raya al otro. */
+const tempos = Array.from({ length: 11 }, (_, i) => {
+  const y = alturaPesa(40 + i * 20)
+  const borde = 37 + (y - 48) * 0.103
+  const lado = i % 2 ? 1 : -1
+  return `<text x="${(200 + lado * borde).toFixed(1)}" y="${y + 5}"${i % 2 ? ' text-anchor="end"' : ''}>${40 + i * 20}</text><path d="M${(200 - lado * borde).toFixed(1)} ${y}h${lado * 10}"/>`
+}).join('')
+
 export const caja = `<svg viewBox="50 20 300 408" aria-hidden="true">
 <path class="caja" d="M150 34Q152 24 162 24H238Q248 24 250 34L322 410H78Z"/>
-<path class="ventana" d="M172 48H228L262 340H138Z"/>
-<g class="pendulo"><path class="varilla" d="M200 372V44"/><path class="pesa" d="M-22-15H22L15 15H-15Z" style="transform:translate(200px,${alturaPesa(BPM)}px)"/></g>
-<path class="caja" d="M131 340H269L282.5 410H117.5Z"/><rect class="caja" x="66" y="408" width="268" height="16" rx="4"/>
+<path class="ventana" d="M157 48H243L273 340H127Z"/>
+<g class="tempos">${tempos}</g>
+<g class="pendulo"><path class="varilla" d="M200 372V44"/><path class="pesa" d="M-18-15H18L12 15H-12Z" style="transform:translate(200px,${alturaPesa(BPM)}px)"/></g>
+<path class="caja" d="M126 340H274L282.5 410H117.5Z"/><rect class="caja" x="66" y="408" width="268" height="16" rx="4"/>
 <circle class="varilla" cx="200" cy="372" r="7"/>
 </svg>`
 
