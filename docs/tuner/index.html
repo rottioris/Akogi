@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online guitar tuner with microphone – Akogi</title>
+<meta name="description" content="Tune your guitar for free with your microphone: play a string and see whether to tighten or loosen it. Nothing to install, and nothing is recorded.">
+<meta name="theme-color" content="#e2aa50">
+<link rel="canonical" href="https://rottioris.github.io/Akogi/tuner/">
+<link rel="alternate" hreflang="en" href="https://rottioris.github.io/Akogi/tuner/">
+<link rel="alternate" hreflang="es" href="https://rottioris.github.io/Akogi/es/tuner/">
+<link rel="alternate" hreflang="pt" href="https://rottioris.github.io/Akogi/pt/tuner/">
+<link rel="alternate" hreflang="ja" href="https://rottioris.github.io/Akogi/ja/tuner/">
+<link rel="alternate" hreflang="x-default" href="https://rottioris.github.io/Akogi/tuner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Akogi">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Online guitar tuner with microphone – Akogi">
+<meta property="og:description" content="Tune your guitar for free with your microphone: play a string and see whether to tighten or loosen it. Nothing to install, and nothing is recorded.">
+<meta property="og:url" content="https://rottioris.github.io/Akogi/tuner/">
+<meta property="og:image" content="https://rottioris.github.io/Akogi/img/en-tuner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guitar tuner">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono-ios.png">
+<link rel="stylesheet" href="../estilo.css">
+<script type="module" src="../js/herramienta-afinador.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Guitar tuner – Akogi","description":"Tune your guitar for free with your microphone: play a string and see whether to tighten or loosen it. Nothing to install, and nothing is recorded.","url":"https://rottioris.github.io/Akogi/tuner/","image":"https://rottioris.github.io/Akogi/img/en-tuner.png","inLanguage":"en","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://rottioris.github.io/Akogi/#autor"},"isPartOf":{"@id":"https://rottioris.github.io/Akogi/#web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Akogi","item":"https://rottioris.github.io/Akogi/"},{"@type":"ListItem","position":2,"name":"Guitar tuner","item":"https://rottioris.github.io/Akogi/tuner/"}]},{"@type":"WebSite","@id":"https://rottioris.github.io/Akogi/#web","name":"Akogi","alternateName":"Akogi: Guitar Tuner & Chords","url":"https://rottioris.github.io/Akogi/","inLanguage":["en","es","pt","ja"],"publisher":{"@id":"https://rottioris.github.io/Akogi/#autor"}},{"@type":"Organization","@id":"https://rottioris.github.io/Akogi/#autor","name":"rottioris / Mebuki","email":"rottioris@gmail.com","url":"https://rottioris.github.io/Akogi/"}]}</script>
+</head>
+<body class="tuner">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra">
+<a class="logo" href="../#en"><svg class="pua pequena" viewBox="28 18 144 162" aria-hidden="true">
+<path class="cuerpo" d="M100 24C122 24 142 27 154 32.5C162 36.3 165 41 165 49C165 74 155 116 115 164C110 170 105.5 174 100 174C94.5 174 90 170 85 164C45 116 35 74 35 49C35 41 38 36.3 46 32.5C58 27 78 24 100 24Z"/>
+<path class="brillo" d="M49 54Q53 42 74 39"/>
+<ellipse class="mejilla" cx="64" cy="99" rx="8" ry="5"/><ellipse class="mejilla" cx="136" cy="99" rx="8" ry="5"/>
+<g class="contenta"><g class="ojos"><circle cx="78" cy="82" r="7.5"/><circle cx="122" cy="82" r="7.5"/><circle class="luz" cx="80.5" cy="79" r="2.4"/><circle class="luz" cx="124.5" cy="79" r="2.4"/></g><path class="trazo" d="M88 101Q100 113 112 101"/></g>
+<g class="celebra"><path class="trazo" d="M69 86Q78 73 87 86M113 86Q122 73 131 86"/><path d="M86 100H114Q113 119 100 119Q87 119 86 100Z"/></g>
+</svg><span>Akogi</span></a>
+<nav class="secciones" aria-label="Tools">
+<a href="../tuner/" aria-current="page">Tuner</a>
+<a href="../metronome/">Metronome</a>
+<a href="../chords/">Chords</a>
+</nav>
+<nav class="idiomas" aria-label="Language">
+<a href="../tuner/" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
+<a href="../es/tuner/" lang="es" hreflang="es" aria-label="Español">ES</a>
+<a href="../pt/tuner/" lang="pt" hreflang="pt" aria-label="Português">PT</a>
+<a href="../ja/tuner/" lang="ja" hreflang="ja" aria-label="日本語">日本語</a>
+</nav>
+</header>
+<main id="contenido">
+<section class="util afinador">
+<h1>Guitar tuner</h1>
+<div class="medida">
+<p class="estado" role="status" data-apagado="Turn on the microphone to tune" data-permiso="Allow access to the microphone" data-espera="Play any open string" data-referencia="Listen to the reference note" data-baja="Tighten the string" data-alta="Loosen the string" data-bien="In tune!" data-todas="All six are in tune!">Turn on the microphone to tune</p>
+<p class="lectura"></p>
+<button type="button" class="boton micro" data-apagado="Turn on microphone" data-pidiendo="Cancel" data-escuchando="Turn off microphone">Turn on microphone</button>
+<p class="aviso" role="alert" data-bloqueado="The microphone is blocked. Allow it in your browser or device settings and turn it on again." data-ausente="No microphone found. Connect one and turn it on again." data-ocupado="The microphone could not be opened. Close other apps that are using it and turn it on again." data-inseguro="The microphone only works over HTTPS. Open this page from an address that starts with https://." data-mudo="The microphone isn’t picking up any sound. Check that it isn’t covered or blocked in your device settings." data-desconectado="The microphone was disconnected. Reconnect it and turn it on again."></p>
+<p class="nota"></p>
+</div>
+<div class="escala" aria-hidden="true">
+<svg viewBox="0 0 500 40" preserveAspectRatio="none"><rect x="225" width="50" height="40"/><path d="M0 0V28M25 0V15M50 0V15M75 0V15M100 0V15M125 0V28M150 0V15M175 0V15M200 0V15M225 0V15M250 0V40M275 0V15M300 0V15M325 0V15M350 0V15M375 0V28M400 0V15M425 0V15M450 0V15M475 0V15M500 0V28"/></svg>
+<div class="aguja"><svg class="pua media" viewBox="28 18 144 162" aria-hidden="true">
+<path class="cuerpo" d="M100 24C122 24 142 27 154 32.5C162 36.3 165 41 165 49C165 74 155 116 115 164C110 170 105.5 174 100 174C94.5 174 90 170 85 164C45 116 35 74 35 49C35 41 38 36.3 46 32.5C58 27 78 24 100 24Z"/>
+<path class="brillo" d="M49 54Q53 42 74 39"/>
+<ellipse class="mejilla" cx="64" cy="99" rx="8" ry="5"/><ellipse class="mejilla" cx="136" cy="99" rx="8" ry="5"/>
+<g class="contenta"><g class="ojos"><circle cx="78" cy="82" r="7.5"/><circle cx="122" cy="82" r="7.5"/><circle class="luz" cx="80.5" cy="79" r="2.4"/><circle class="luz" cx="124.5" cy="79" r="2.4"/></g><path class="trazo" d="M88 101Q100 113 112 101"/></g>
+<g class="celebra"><path class="trazo" d="M69 86Q78 73 87 86M113 86Q122 73 131 86"/><path d="M86 100H114Q113 119 100 119Q87 119 86 100Z"/></g>
+</svg></div>
+</div>
+<svg class="oido" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path class="hilo" d="M0 30H100"/></svg>
+<div class="elegir" role="group" aria-label="Listen to a string">
+<button type="button" data-nota="E" aria-label="String 6, E">E</button>
+<button type="button" data-nota="A" aria-label="String 5, A">A</button>
+<button type="button" data-nota="D" aria-label="String 4, D">D</button>
+<button type="button" data-nota="G" aria-label="String 3, G">G</button>
+<button type="button" data-nota="B" aria-label="String 2, B">B</button>
+<button type="button" data-nota="E" aria-label="String 1, E">E</button>
+</div>
+<p class="consejo">Press a note to hear how that string should sound. The microphone’s sound is never recorded and never leaves your device.</p>
+</section>
+<section class="informacion aprender">
+<div>
+<h2>How to tune a guitar</h2>
+<ol>
+<li>Turn on the microphone and allow access when your browser asks.</li>
+<li>Play the open 6th string, the thickest one, and let it ring. The tuner recognizes which string it is.</li>
+<li>Turn the peg a little at a time: tighten if the note is low and loosen if it’s high. The string is in tune when the pick sits in the center.</li>
+<li>Do the same with the rest, down to the 1st, then check them all again: tightening one string can lower the others.</li>
+</ol>
+<p>Once your guitar is in tune, try <a href="../chords/">the chords</a> or play along with <a href="../metronome/">the metronome</a>.</p>
+<h2>Questions about the tuner</h2>
+<details><summary>Does it work with an electric guitar?</summary><p>Yes, as long as the microphone can hear it. Move closer or use your amp.</p></details>
+<details><summary>How do I tune without a microphone?</summary><p>Press a note to hear how that string should sound, then turn the peg until both match.</p></details>
+<details><summary>Which tuning does it use?</summary><p>Standard tuning, E A D G B E, with A at 440 Hz. It has no alternate tunings.</p></details>
+<details><summary>Why doesn’t it recognize my string?</summary><p>Play one string at a time, close to the microphone and away from noise. If that doesn’t help, check that your browser is allowed to use the microphone.</p></details>
+<details><summary>Is my playing recorded?</summary><p>No. The sound is analyzed on your device. It’s never recorded or sent.</p></details>
+</div>
+<div>
+<h2>Open string notes</h2>
+<p>In standard tuning, each open string plays this note, from the thickest to the thinnest.</p>
+<table>
+<thead><tr><th scope="col">String</th><th scope="col">Note</th><th scope="col">Frequency</th></tr></thead>
+<tbody>
+<tr><th scope="row">6th</th><td>E2</td><td>82.41 Hz</td></tr>
+<tr><th scope="row">5th</th><td>A2</td><td>110.00 Hz</td></tr>
+<tr><th scope="row">4th</th><td>D3</td><td>146.83 Hz</td></tr>
+<tr><th scope="row">3rd</th><td>G3</td><td>196.00 Hz</td></tr>
+<tr><th scope="row">2nd</th><td>B3</td><td>246.94 Hz</td></tr>
+<tr><th scope="row">1st</th><td>E4</td><td>329.63 Hz</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<footer>
+<nav aria-label="Contact">
+<a href="../tuner/">Tuner</a>
+<a href="../metronome/">Metronome</a>
+<a href="../chords/">Chords</a>
+<a href="../privacy/">Privacy policy</a>
+<a href="../delete-account/">Delete account and data</a>
+<a href="../support/">Help</a>
+<a href="mailto:rottioris@gmail.com">Contact: rottioris@gmail.com</a>
+</nav>
+<p>Akogi: Guitar Tuner &amp; Chords. Developed by rottioris / Mebuki.<br>Google Play is a trademark of Google LLC.</p>
+</footer>
+</body>
+</html>
