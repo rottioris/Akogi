@@ -1,0 +1,8 @@
+{
+  "name": "akogi-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node generar.mjs"
+  }
+}
