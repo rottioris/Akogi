@@ -26,8 +26,8 @@
 
 * { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100%; background: var(--tinta) }
-body { margin: 0; color: var(--tinta); font: 18px/1.55 Instrument, system-ui, sans-serif; overflow-x: clip }
-h1, h2, p, dl, dd, fieldset { margin: 0; padding: 0; border: 0 }
+body { margin: 0; color: var(--tinta); font: 18px/1.55 Instrument, Arial, sans-serif; overflow-x: clip }
+h1, h2, h3, p, dl, dd, fieldset, figure { margin: 0; padding: 0; border: 0 }
 h1, h2 { font-family: var(--titulos); font-weight: 700; text-wrap: balance }
 h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 1.04 }
 h2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.12 }
@@ -46,6 +46,12 @@ button { cursor: pointer }
 .boton:active { transform: scale(.97) }
 .boton.claro { background: none; box-shadow: inset 0 0 0 2px var(--tinta); color: var(--tinta) }
 .boton.claro:hover { background: var(--tinta); color: #fff }
+/* Insignia de Google Play: la púa tumbada hace de triángulo. */
+.tienda { display: inline-flex; align-items: center; gap: 14px; padding: 9px 24px 9px 18px; border-radius: 12px; background: var(--tinta); color: #fff; font: 700 1.4rem/1.1 var(--titulos); text-align: left; text-decoration: none; white-space: nowrap }
+.tienda svg { width: 27px; fill: var(--oro); transform: rotate(-90deg) }
+.tienda small { display: block; margin-bottom: 1px; font: 600 .85rem/1.25 Instrument, Arial, sans-serif }
+.tienda:hover { background: #26304a }
+.tienda:active { transform: scale(.97) }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; font-weight: 600 }
 
 /* La púa */
@@ -71,7 +77,7 @@ button { cursor: pointer }
 .barra nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px }
 
 /* Los bordes entre colores. Solo se dibujan mientras vibran (js/bordes.js). */
-.inicio, .paneles section, .acordes, .practica, .temas { position: relative }
+.inicio, .paneles section, .acordes, .practica, .temas, .pro { position: relative }
 .borde { position: absolute; inset: -60px 0 auto; z-index: 1; width: 100%; height: 120px; visibility: hidden; pointer-events: none; background: var(--antes) bottom / 100% 50% no-repeat; fill: var(--despues) }
 .borde.vibra { visibility: visible }
 .borde.abajo { inset: auto 0 -60px }
@@ -162,16 +168,32 @@ output { display: block; font: 700 clamp(4.2rem, 7.5vw, 6.6rem)/1 var(--titulos)
 .d4 { fill: #b89ad0 }
 .fuera { opacity: 0 }
 
-/* Práctica, temas e información */
-.practica, .temas, .informacion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 7vw, 112px); padding: var(--aire) var(--margen) }
-.practica { --antes: linear-gradient(var(--verde) 0 0); --despues: var(--coral); align-items: center; background: var(--coral) }
+/* La app, temas, PRO e información */
+.practica, .temas, .pro, .informacion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 7vw, 112px); padding: var(--aire) var(--margen) }
+.practica { --antes: linear-gradient(var(--verde) 0 0); --despues: var(--coral); row-gap: clamp(32px, 4vw, 56px); background: var(--coral) }
 .practica p, .temas p { max-width: 34em; margin-top: 20px }
-.pareja { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); max-width: 640px }
-.telefono { border-radius: 6.3% / 3.4% }
-.pareja .telefono + .telefono { margin-top: 18% }
+.practica p:first-child { margin-top: 0 }
+/* La galería va de lado a lado y se desplaza en horizontal. */
+.galeria { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(212px, 19vw, 270px); gap: clamp(20px, 2.4vw, 36px); margin-inline: calc(-1 * var(--margen)); padding: 4px var(--margen) 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--margen); scrollbar-color: var(--tinta) #12162026 }
+.galeria:focus-visible { outline-offset: -3px }
+.galeria figure { scroll-snap-align: start }
+.telefono { width: 100%; height: auto; aspect-ratio: 6 / 13; border-radius: 9% / 4.15%; object-fit: cover; object-position: top }
+figcaption { margin-top: 18px; font-size: 1rem; line-height: 1.5 }
+figcaption strong { display: block; margin-bottom: 2px; font-size: 1.15rem }
+.dibujo { --cara: #171310; --luz: #fbe7c0 }
+.dibujo .pared { fill: #35557f }
+.dibujo .icono { fill: #fff; opacity: .16 }
+.dibujo .tarjeta { fill: var(--bg) }
+.dibujo .viva { fill: var(--surface-2) }
+.dibujo :is(.llama, .lleno) { fill: var(--accent) }
+.dibujo .carril { fill: var(--border) }
+.dibujo text { fill: var(--text); font-family: Instrument, Arial, sans-serif; font-weight: 700 }
+.dibujo .cifras { font-family: var(--titulos) }
+.dibujo .dia { fill: var(--bg); text-anchor: middle }
+.dibujo .hecho { fill: none; stroke: var(--bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
 
-.temas { --antes: linear-gradient(var(--coral) 0 0); --despues: var(--bg); z-index: 1; align-items: center; background: var(--bg); color: var(--text) }
-.temas .abajo { --antes: linear-gradient(var(--bg) 0 0); --despues: var(--papel) }
+.temas { --antes: linear-gradient(var(--coral) 0 0); --despues: var(--bg); z-index: 2; align-items: center; background: var(--bg); color: var(--text) }
+.temas .abajo { --antes: linear-gradient(var(--bg) 0 0); --despues: var(--oro) }
 .temas p, .temas label { color: var(--text-muted) }
 .temas fieldset { display: grid; gap: 4px; margin-top: 28px }
 .temas label { display: flex; align-items: center; gap: 14px; width: fit-content; padding: 8px 16px 8px 8px; border-radius: 12px; cursor: pointer }
@@ -199,6 +221,24 @@ output { display: block; font: 700 clamp(4.2rem, 7.5vw, 6.6rem)/1 var(--titulos)
 .mapa .c4 { fill: var(--accent) }
 .mapa .c0, .vacia .mapa rect { fill: var(--surface-2) }
 
+.pro { z-index: 1; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--oro) }
+.pro .abajo { --antes: linear-gradient(var(--oro) 0 0); --despues: var(--papel) }
+.pro p { max-width: 32em; margin-top: 20px }
+.pro table { margin: 0; border-collapse: separate; border-spacing: 0; hyphens: manual }
+.pro td span { display: inline-block }
+.pro :is(th, td) { padding: 13px 16px 13px 0; border-color: #12162038 }
+.pro thead th { border-bottom-color: var(--tinta); font-size: 1.15rem; vertical-align: bottom }
+.pro tbody th { width: 40% }
+.pro td { width: 24% }
+.pro tr > :last-child { width: 36%; padding-inline: 16px; background: var(--tinta); color: #fff; border-color: #ffffff2e }
+.pro thead th:last-child { border-radius: 14px 14px 0 0 }
+.pro tbody tr:last-child > * { border-bottom: 0 }
+.pro tbody tr:last-child > :last-child { border-radius: 0 0 14px 14px }
+.pro small { display: block; font-size: .85rem; font-weight: 600 }
+.pro h3 { margin-top: 32px; font-size: 1.15rem }
+.pro ul { max-width: 40em; margin: 8px 0 0; padding-left: 1.2em }
+.pro li { margin-top: 8px }
+
 .informacion { background: var(--papel) }
 dt { margin-top: 28px; font-weight: 700 }
 dd { max-width: 34em }
@@ -218,10 +258,13 @@ footer nav a { padding: 10px 0; color: #fff }
 footer > p { margin-top: 20px }
 .cierre { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); padding: clamp(24px, 4vw, 56px) 0 clamp(48px, 7vw, 96px) }
 .cierre .pua { flex: none; width: clamp(84px, 13vw, 170px) }
-.cierre .acciones { flex-direction: column-reverse; align-items: flex-start; gap: 24px }
-.cierre .acciones span { color: #fff; font: 700 clamp(2rem, 5vw, 4.2rem)/1.08 var(--titulos); text-wrap: balance }
+.cierre h2 { max-width: 12em; color: #fff; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1.08 }
+.cierre p { max-width: 34em; margin-top: 16px }
+.cierre .acciones { margin-top: 24px }
 .cierre .boton { background: var(--papel); color: var(--tinta) }
-.cierre .boton:hover { background: #fff }
+.cierre .tienda { background: var(--papel); color: var(--tinta) }
+.cierre .tienda svg { fill: var(--tinta) }
+.cierre :is(.boton, .tienda):hover { background: #fff }
 
 /* Afinador, metrónomo y acordes: cada uno llena su página con su color */
 .tuner { --tono: var(--oro) }
@@ -349,7 +392,7 @@ tbody th { width: 46%; font-weight: 600 }
   .presentacion { max-width: none; padding-right: var(--margen) }
   .presentacion > p { margin-top: 14px; font-size: 1.05rem }
   .presentacion > .acciones { margin-top: 20px }
-  .paneles, .acordes, .practica, .temas, .informacion { grid-template-columns: minmax(0, 1fr) }
+  .paneles, .acordes, .practica, .temas, .pro, .informacion { grid-template-columns: minmax(0, 1fr) }
   .metronomo { --antes: linear-gradient(var(--oro) 0 0) }
   .acordes { --antes: linear-gradient(var(--violeta) 0 0) }
   .acordes > div { padding-bottom: 0 }
@@ -368,12 +411,34 @@ tbody th { width: 46%; font-weight: 600 }
   .aprender td b { display: block }
 }
 @media (max-width: 420px) {
+  .pro table { font-size: .9rem }
+  .pro :is(th, td) { padding-right: 10px }
+  .pro tr > :last-child { padding-inline: 11px }
+  .tienda { font-size: 1.25rem }
   .barra { column-gap: 8px }
   .idiomas { margin-right: -7px }
   .barra .idiomas a { padding: 10px 7px }
   .logo span { font-size: 1.4rem }
   .elegir { gap: 4px }
   .cierre { flex-direction: column; align-items: flex-start }
+}
+@media (max-width: 360px) {
+  .inicio h1 { font-size: 2.1rem }
+  .presentacion > p { font-size: 1rem; line-height: 1.45 }
+}
+/* Teléfono en horizontal: el título y las llamadas caben sin bajar. */
+@media (max-height: 480px) and (min-width: 561px) {
+  .secciones { order: 0; flex-basis: auto; margin: 0 0 0 auto }
+  .inicio { min-height: calc(100svh - 68px); padding-top: 10px }
+  .inicio h1 { font-size: clamp(1.7rem, 4.4vw, 2.1rem) }
+  .presentacion > p { max-width: 46em; margin-top: 8px; font-size: 1rem; line-height: 1.45 }
+  .presentacion > .acciones { margin-top: 14px }
+}
+@media (max-height: 340px) {
+  .barra { padding-block: 4px }
+  .inicio { padding-top: 0 }
+  .presentacion > p { margin-top: 4px; line-height: 1.4 }
+  .presentacion > .acciones { margin-top: 8px }
 }
 @media (hover: hover) and (pointer: fine) {
   .guia { pointer-events: none }
@@ -385,8 +450,7 @@ tbody th { width: 46%; font-weight: 600 }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto }
   html { scroll-behavior: smooth; interpolate-size: allow-keywords }
-  .logo { view-transition-name: logo }
-  .boton, .elegir button { transition: transform .15s, background-color .15s, color .15s }
+  .boton, .tienda, .elegir button { transition: transform .15s, background-color .15s, color .15s }
   .pua .ojos { animation: parpadeo 3.8s infinite; transform-box: fill-box; transform-origin: center }
   .aguja, .clavija { transition: transform .45s var(--muelle) }
   .util .aguja { transition: transform .22s ease-out }
@@ -403,12 +467,23 @@ tbody th { width: 46%; font-weight: 600 }
   details::details-content { height: 0; overflow: clip; transition: height .25s, content-visibility .25s allow-discrete }
   [open]::details-content { height: auto }
 
+  /* Los cambios de página y de tema los anima JavaScript. */
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none }
+
+  /* Cambio de página: un círculo con la página nueva dentro, centrado donde se tocó (js/cambio.js). */
+  ::view-transition-image-pair(nueva) {
+    inset: calc(var(--toque-y) - var(--radio)) auto auto calc(var(--toque-x) - var(--radio)); width: calc(2 * var(--radio)); height: calc(2 * var(--radio));
+    overflow: clip; border-radius: 50%;
+  }
+  ::view-transition-new(nueva) {
+    inset: calc(var(--radio) - var(--toque-y)) auto auto calc(var(--radio) - var(--toque-x)); width: auto; height: auto;
+    transform-origin: var(--toque-x) var(--toque-y);
+  }
+
   /* Cambio de tema: el color nuevo se abre en círculo (js/temas.js). */
   .cambiando .temas { view-transition-name: temas }
-  .cambiando .logo { view-transition-name: none }
   .cambiando .temas, .cambiando .temas *, .cambiando .avance i::before { transition: none }
   .cambiando::view-transition { pointer-events: none }
-  .cambiando::view-transition-group(*), .cambiando::view-transition-old(*), .cambiando::view-transition-new(*) { animation: none }
 }
 @keyframes parpadeo {
   0%, 93%, 100% { transform: scaleY(1) }
