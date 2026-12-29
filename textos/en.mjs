@@ -3,6 +3,8 @@ export default {
   titulo: 'Akogi: Guitar Tuner & Chords',
   buscador: 'Akogi: Guitar tuner, metronome and chords',
   descripcion: 'Free guitar tuner with microphone, metronome and 36 guitar chords, right in your browser. The Android app adds a daily routine and your practice streak.',
+  /** Título para los buscadores de las páginas cuyo nombre es demasiado corto. */
+  titulos: { support: 'Help: tuner, notifications and widgets' },
   /** Descripciones para los buscadores. */
   descripciones: {
     privacy: 'What data Akogi uses, where it’s stored, who it’s shared with and how to delete it. The sound from the tuner is never recorded or sent.',
@@ -15,12 +17,16 @@ export default {
   saltar: 'Skip to content',
   idioma: 'Language',
   lema: 'Tune up, practice, come back tomorrow.',
-  entrada: 'Akogi is an app with a tuner, a metronome, chords and a daily practice routine for your guitar. You can also use the tuner, metronome and chords on this website, with nothing to install.',
+  entrada: 'A tuner, a metronome, 36 chords and a daily routine for practicing guitar on Android, with no account and no connection needed. The tuner, metronome and chords also work on this website, with nothing to install.',
   usar: { afinador: 'Tune my guitar', metronomo: 'Open the metronome', acordes: 'See all the chords' },
   pronto: 'Coming soon to Google Play',
   descargar: 'Get it on Google Play',
   probar: 'Try it early',
   asuntoProbar: 'I want to try Akogi',
+  /** Insignia de Google Play: antes de publicar la app y después. Debajo va «Google Play». */
+  insignia: ['Coming soon to', 'Get it on'],
+  publicada: 'Akogi is on Google Play',
+  probarDetalle: 'Write to us and we’ll add you to the testers list. You need a phone with Android 8.0 or later.',
   cuerdas: 'Play the strings. They’re in tune.',
   cuerda: (n, nota) => `String ${n}, ${nota}`,
   notas: ['E', 'A', 'D', 'G', 'B', 'E'],
@@ -93,13 +99,41 @@ export default {
     detalle: { inicio: ', from 6th to 1st string: ', apagada: 'muted', aire: 'open', pisada: 'fret {n}', coma: ', ' },
   },
   practica: {
-    titulo: 'Keep your streak alive',
+    titulo: 'Inside the app',
     parrafos: [
-      'In the Android app, build your routine, check off each task and log your sessions. Your streak and a map of the last 12 weeks show how much you’ve practiced.',
-      'You can also see them on your phone’s home screen, without opening the app, and turn on reminders, a daily message of encouragement and a weekly summary.',
+      'On top of the three tools, the Android app helps you practice every day: build your routine, check off each task and watch your streak grow. Everything you see here is free.',
+      'Notifications don’t nag. None arrive between 10 pm and 8 am, unless you set your reminder there, and if you stop playing they go quiet after 7 days, until you open Akogi again.',
     ],
-    rutina: 'Daily routine with practice tasks, some of them already checked off.',
-    racha: 'Profile with a 12-day streak, today’s progress and the practice map.',
+    galeria: 'App screenshots',
+    /** Nombre, explicación y texto alternativo de cada captura. */
+    vistas: {
+      afinador: ['Tuner', 'Standard, Drop D or E♭ Standard. Auto recognizes the string; in Manual you lock it yourself. Set the reference A from 432 to 444 Hz.', 'Tuner with the A string in tune, the three tunings and the headstock with its six strings.'],
+      metronomo: ['Metronome', 'In 2/4, 3/4, 4/4 and 6/8, from 30 to 240 BPM. Tap to find a tempo and feel every beat with vibration.', 'Pendulum metronome at 96 BPM, with the time signatures and the Start and Tap tempo buttons.'],
+      acordes: ['36 chords', 'Major, minor and seventh, written as C D E or Do Re Mi. With a left-handed mode.', 'C major chord on the fretboard and on the hand, with a different color for each finger.'],
+      rutina: ['Daily routine', 'Today’s tasks, with their minutes. Check them off when you finish and the session logs itself.', 'Today’s routine with four practice tasks, two of them already checked off.'],
+      perfil: ['Streak and map', 'Your days in a row, what’s left of today’s goal and your last 12 weeks.', 'Profile with a 12-day streak, today’s progress and the 12-week practice map.'],
+      widgets: ['Widgets', 'Four for your home screen: Akogi, Streak, Streak and week, and Practice map.', 'The four Akogi widgets on the home screen, with the streak, the week and the practice map.'],
+    },
+  },
+  pro: {
+    titulo: 'Free or PRO, no subscription',
+    texto: 'You can use Akogi for free for as long as you like. Akogi PRO is a one-time payment, yours for life, that opens the whole chord change trainer and removes the song limit.',
+    columnas: ['Feature', 'Free', 'PRO'],
+    pago: 'One-time payment',
+    filas: [
+      ['Chord changes', 'C – G only', 'Between all 36 chords'],
+      ['Progressions', 'No', '3 and 4 chords: G – D – Em – C, Am – F – C – G or your own'],
+      ['Speed trainer', 'No', '+2 or +5 BPM after each clean minute'],
+      ['Daily plan and spaced reviews', 'No', 'Yes, about 5 minutes a day'],
+      ['Listens to your guitar and counts the chords you get right', 'On C – G', 'On every change'],
+      ['Saved songs', 'Up to 3', 'Unlimited'],
+    ],
+    todos: 'Included for everyone',
+    incluido: [
+      'Tuner, metronome, 36 chords, routine, streak, widgets and themes.',
+      'All the song tools: transpose, capo, auto-scrolling lyrics, strumming metronome, section practice and a JSON backup file.',
+    ],
+    nota: 'You buy PRO inside the app through Google Play, which shows the price before you pay.',
   },
   temas: {
     titulo: 'Make it yours',
@@ -112,18 +146,21 @@ export default {
   datos: {
     titulo: 'Your data',
     puntos: [
-      ['No account needed', 'You can use Akogi without signing up. The app saves everything on your phone and works offline. This website has no accounts and uses no cookies.'],
-      ['Microphone', 'It’s only used while the tuner is on. The sound is never recorded or sent.'],
-      ['Cloud backup, if you want it', 'In the app, sign in with Google to back up your practice. You can delete the account and its data at any time.'],
+      ['No account, no connection', 'The app saves everything on your phone and never makes you sign up. This website has no accounts either, and uses no cookies.'],
+      ['Cloud backup, if you want it', 'Sign in with Google and the app backs up your profile, routine, sessions and trainer results in Supabase. You can delete the account and its data from the app.'],
+      ['Your songs', 'They stay on your phone: they aren’t part of the cloud backup. To back them up, save a file with “Export JSON”.'],
+      ['Microphone', 'It’s only used while the tuner is on or the trainer is listening to you. The sound is never recorded or sent.'],
+      ['No tracking', 'The app has no analytics and never sends errors on its own. If you want to report a problem, you review the message and send it yourself.'],
     ],
   },
   preguntas: {
     titulo: 'Frequently asked questions',
     lista: [
       ['Where does it work?', 'The app works on phones with Android 8.0 or later. The tuner, metronome and chords on this website work in the browser on your computer, tablet or phone.'],
-      ['How are the website and the app different?', 'The website only has the tuner, the metronome and the chords. The routine, streak, themes, reminders, widgets and cloud backup are in the Android app.'],
-      ['Which tuning does it use?', 'Standard tuning: E A D G B E. On the website, the reference A is 440 Hz; in the app you can set it between 432 and 444 Hz.'],
-      ['How do I move my practice to another phone?', 'Sign in to the app with the same Google account on both. Without an account, choose Export JSON on the first one and Import JSON on the second; you’ll find them in Settings, under Data.'],
+      ['How much does it cost?', 'The website and the app are free. Akogi PRO is optional: a single payment inside the app, with no subscription, and it’s yours for life.'],
+      ['How are the website and the app different?', 'The website only has the tuner, the metronome and the chords. The routine, streak, chord change trainer, songs, themes, notifications, widgets and cloud backup are in the Android app.'],
+      ['Which tunings does it have?', 'The app has three: standard (E A D G B E), Drop D and E♭ Standard, with a reference A from 432 to 444 Hz. The website uses standard tuning, with A at 440 Hz.'],
+      ['How do I move my practice to another phone?', 'Sign in to the app with the same Google account on both. Songs aren’t stored in the cloud: to bring them along, or if you don’t use an account, choose Export JSON on the first phone and Import JSON on the second. You’ll find them in Settings, under Data.'],
       ['How do I get help?', (correo, ayuda) => `See the <a href="${ayuda}">help page</a> or write to ${correo}.`],
     ],
   },
