@@ -15,6 +15,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akogi">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:title" content="Akogi: Guitar tuner, metronome and chords">
 <meta property="og:description" content="Free guitar tuner with microphone, metronome and 36 guitar chords, right in your browser. The Android app adds a daily routine and your practice streak.">
 <meta property="og:url" content="https://rottioris.github.io/Akogi/">
@@ -23,11 +26,16 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tune up, practice, come back tomorrow.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Akogi: Guitar tuner, metronome and chords">
+<meta name="twitter:description" content="Free guitar tuner with microphone, metronome and 36 guitar chords, right in your browser. The Android app adds a daily routine and your practice streak.">
+<meta name="twitter:image" content="https://rottioris.github.io/Akogi/img/en-inicio.png">
+<meta name="twitter:image:alt" content="Tune up, practice, come back tomorrow.">
 <link rel="icon" href="./img/icono.png">
 <link rel="apple-touch-icon" href="./img/icono-ios.png">
 <link rel="stylesheet" href="./estilo.css">
+<script src="./js/cambio.js"></script>
 <script type="module" src="./js/akogi.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rottioris.github.io/Akogi/#web","name":"Akogi","alternateName":"Akogi: Guitar Tuner & Chords","url":"https://rottioris.github.io/Akogi/","inLanguage":["en","es","pt","ja"],"publisher":{"@id":"https://rottioris.github.io/Akogi/#autor"}},{"@type":"Organization","@id":"https://rottioris.github.io/Akogi/#autor","name":"rottioris / Mebuki","email":"rottioris@gmail.com","url":"https://rottioris.github.io/Akogi/"},{"@type":"MobileApplication","name":"Akogi: Guitar Tuner & Chords","description":"Akogi is an app with a tuner, a metronome, chords and a daily practice routine for your guitar. You can also use the tuner, metronome and chords on this website, with nothing to install.","operatingSystem":"Android 8.0+","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://rottioris.github.io/Akogi/#autor"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rottioris.github.io/Akogi/#web","name":"Akogi","alternateName":"Akogi: Guitar Tuner & Chords","url":"https://rottioris.github.io/Akogi/","inLanguage":["en","es","pt","ja"],"publisher":{"@id":"https://rottioris.github.io/Akogi/#autor"}},{"@type":"Organization","@id":"https://rottioris.github.io/Akogi/#autor","name":"rottioris / Mebuki","email":"rottioris@gmail.com","url":"https://rottioris.github.io/Akogi/"},{"@type":"MobileApplication","@id":"https://rottioris.github.io/Akogi/#app","name":"Akogi: Guitar Tuner & Chords","description":"A tuner, a metronome, 36 chords and a daily routine for practicing guitar on Android, with no account and no connection needed. The tuner, metronome and chords also work on this website, with nothing to install.","url":"https://rottioris.github.io/Akogi/","image":"https://rottioris.github.io/Akogi/img/en-inicio.png","screenshot":["https://rottioris.github.io/Akogi/img/en-app-afinador.webp","https://rottioris.github.io/Akogi/img/en-app-metronomo.webp","https://rottioris.github.io/Akogi/img/en-app-acordes.webp","https://rottioris.github.io/Akogi/img/en-app-rutina.webp","https://rottioris.github.io/Akogi/img/en-app-perfil.webp"],"operatingSystem":"Android 8.0+","applicationCategory":["MultimediaApplication","EducationalApplication"],"applicationSubCategory":"Music","featureList":["Tuner","Metronome","36 chords","Daily routine","Streak and map","Widgets"],"inLanguage":["en","es","pt","ja"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"You can use Akogi for free for as long as you like. Akogi PRO is a one-time payment, yours for life, that opens the whole chord change trainer and removes the song limit."},"author":{"@id":"https://rottioris.github.io/Akogi/#autor"}}]}</script>
 <script>if(!location.hash){const i=(navigator.language||'').slice(0,2);if(['es','pt','ja'].includes(i))location.replace(i+'/')}</script>
 </head>
 <body class="portada">
@@ -56,8 +64,8 @@
 <section class="inicio">
 <div class="presentacion">
 <h1>Tune up, practice, come back tomorrow.</h1>
-<p>Akogi is an app with a tuner, a metronome, chords and a daily practice routine for your guitar. You can also use the tuner, metronome and chords on this website, with nothing to install.</p>
-<p class="acciones"><a class="boton" href="./tuner/">Tune my guitar</a><span>Coming soon to Google Play</span></p>
+<p>A tuner, a metronome, 36 chords and a daily routine for practicing guitar on Android, with no account and no connection needed. The tuner, metronome and chords also work on this website, with nothing to install.</p>
+<p class="acciones"><a class="tienda" href="#descarga"><svg viewBox="28 18 144 162" aria-hidden="true"><path d="M100 24C122 24 142 27 154 32.5C162 36.3 165 41 165 49C165 74 155 116 115 164C110 170 105.5 174 100 174C94.5 174 90 170 85 164C45 116 35 74 35 49C35 41 38 36.3 46 32.5C58 27 78 24 100 24Z"/></svg><span><small>Coming soon to</small> Google Play</span></a><a class="boton claro" href="./tuner/">Tune my guitar</a></p>
 </div>
 <div class="guitarra">
 <div class="cuerdas">
@@ -165,14 +173,49 @@
 
 <section class="practica">
 <svg class="borde " viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H100V120H0Z"/></svg>
+<h2>Inside the app</h2>
 <div>
-<h2>Keep your streak alive</h2>
-<p>In the Android app, build your routine, check off each task and log your sessions. Your streak and a map of the last 12 weeks show how much you’ve practiced.</p>
-<p>You can also see them on your phone’s home screen, without opening the app, and turn on reminders, a daily message of encouragement and a weekly summary.</p>
+<p>On top of the three tools, the Android app helps you practice every day: build your routine, check off each task and watch your streak grow. Everything you see here is free.</p>
+<p>Notifications don’t nag. None arrive between 10 pm and 8 am, unless you set your reminder there, and if you stop playing they go quiet after 7 days, until you open Akogi again.</p>
 </div>
-<div class="pareja">
-<img class="telefono" src="./img/en-racha.webp" width="640" height="1185" alt="Profile with a 12-day streak, today’s progress and the practice map." loading="lazy">
-<img class="telefono" src="./img/en-rutina.webp" width="640" height="1185" alt="Daily routine with practice tasks, some of them already checked off." loading="lazy">
+<div class="galeria" role="region" aria-label="App screenshots" tabindex="0">
+<figure><img class="telefono" src="./img/en-app-afinador.webp" width="600" height="1300" alt="Tuner with the A string in tune, the three tunings and the headstock with its six strings." loading="lazy" decoding="async"><figcaption><strong>Tuner</strong>Standard, Drop D or E♭ Standard. Auto recognizes the string; in Manual you lock it yourself. Set the reference A from 432 to 444 Hz.</figcaption></figure>
+<figure><img class="telefono" src="./img/en-app-metronomo.webp" width="600" height="1300" alt="Pendulum metronome at 96 BPM, with the time signatures and the Start and Tap tempo buttons." loading="lazy" decoding="async"><figcaption><strong>Metronome</strong>In 2/4, 3/4, 4/4 and 6/8, from 30 to 240 BPM. Tap to find a tempo and feel every beat with vibration.</figcaption></figure>
+<figure><img class="telefono" src="./img/en-app-acordes.webp" width="600" height="1300" alt="C major chord on the fretboard and on the hand, with a different color for each finger." loading="lazy" decoding="async"><figcaption><strong>36 chords</strong>Major, minor and seventh, written as C D E or Do Re Mi. With a left-handed mode.</figcaption></figure>
+<figure><img class="telefono" src="./img/en-app-rutina.webp" width="600" height="1300" alt="Today’s routine with four practice tasks, two of them already checked off." loading="lazy" decoding="async"><figcaption><strong>Daily routine</strong>Today’s tasks, with their minutes. Check them off when you finish and the session logs itself.</figcaption></figure>
+<figure><img class="telefono" src="./img/en-app-perfil.webp" width="600" height="1300" alt="Profile with a 12-day streak, today’s progress and the 12-week practice map." loading="lazy" decoding="async"><figcaption><strong>Streak and map</strong>Your days in a row, what’s left of today’s goal and your last 12 weeks.</figcaption></figure>
+<figure><svg class="telefono dibujo" data-theme="hinoki" viewBox="0 0 360 780" role="img" aria-label="The four Akogi widgets on the home screen, with the streak, the week and the practice map.">
+<rect class="pared" width="360" height="780"/>
+<g transform="translate(16 56)"><rect class="tarjeta viva" width="328" height="88" rx="22"/><svg x="16" y="14" width="62" height="69.75" class="pua " viewBox="28 18 144 162" aria-hidden="true">
+<path class="cuerpo" d="M100 24C122 24 142 27 154 32.5C162 36.3 165 41 165 49C165 74 155 116 115 164C110 170 105.5 174 100 174C94.5 174 90 170 85 164C45 116 35 74 35 49C35 41 38 36.3 46 32.5C58 27 78 24 100 24Z"/>
+<path class="brillo" d="M49 54Q53 42 74 39"/>
+<ellipse class="mejilla" cx="64" cy="99" rx="8" ry="5"/><ellipse class="mejilla" cx="136" cy="99" rx="8" ry="5"/>
+<g class="contenta"><g class="ojos"><circle cx="78" cy="82" r="7.5"/><circle cx="122" cy="82" r="7.5"/><circle class="luz" cx="80.5" cy="79" r="2.4"/><circle class="luz" cx="124.5" cy="79" r="2.4"/></g><path class="trazo" d="M88 101Q100 113 112 101"/></g>
+<g class="celebra"><path class="trazo" d="M69 86Q78 73 87 86M113 86Q122 73 131 86"/><path d="M86 100H114Q113 119 100 119Q87 119 86 100Z"/></g>
+</svg><path class="llama" d="M12.5 1.5C13.5 5.5 19 8.5 19 14.8A7 7.2 0 1 1 5 14.8C5 11.5 6.5 9 8 7.5C8.3 9.3 9 10.3 10 10.8C9.8 7.5 10.5 4 12.5 1.500ZM12 13C13.800 14.700 15 16 15 17.700A3 3 0 1 1 9 17.700C9 16 10.300 14.600 12 13Z" transform="translate(96 18.25) scale(1.1363636363636365)"/><text class="cifras" x="127.25" y="42" font-size="25">12 days</text><rect class="carril" x="96" y="58" width="208" height="10" rx="5"/><rect class="lleno" x="96" y="58" width="166" height="10" rx="5"/></g>
+<g transform="translate(16 168)"><rect class="tarjeta viva" width="156" height="160" rx="22"/><path class="llama" d="M12.5 1.5C13.5 5.5 19 8.5 19 14.8A7 7.2 0 1 1 5 14.8C5 11.5 6.5 9 8 7.5C8.3 9.3 9 10.3 10 10.8C9.8 7.5 10.5 4 12.5 1.500ZM12 13C13.800 14.700 15 16 15 17.700A3 3 0 1 1 9 17.700C9 16 10.300 14.600 12 13Z" transform="translate(44 17.6) scale(1.4545454545454546)"/><text class="cifras" x="84" y="48" font-size="32">12</text><svg x="42" y="64" width="72" height="81" class="pua " viewBox="28 18 144 162" aria-hidden="true">
+<path class="cuerpo" d="M100 24C122 24 142 27 154 32.5C162 36.3 165 41 165 49C165 74 155 116 115 164C110 170 105.5 174 100 174C94.5 174 90 170 85 164C45 116 35 74 35 49C35 41 38 36.3 46 32.5C58 27 78 24 100 24Z"/>
+<path class="brillo" d="M49 54Q53 42 74 39"/>
+<ellipse class="mejilla" cx="64" cy="99" rx="8" ry="5"/><ellipse class="mejilla" cx="136" cy="99" rx="8" ry="5"/>
+<g class="contenta"><g class="ojos"><circle cx="78" cy="82" r="7.5"/><circle cx="122" cy="82" r="7.5"/><circle class="luz" cx="80.5" cy="79" r="2.4"/><circle class="luz" cx="124.5" cy="79" r="2.4"/></g><path class="trazo" d="M88 101Q100 113 112 101"/></g>
+<g class="celebra"><path class="trazo" d="M69 86Q78 73 87 86M113 86Q122 73 131 86"/><path d="M86 100H114Q113 119 100 119Q87 119 86 100Z"/></g>
+</svg></g>
+<rect class="icono" x="196" y="176" width="58" height="58" rx="17"/><rect class="icono" x="276" y="176" width="58" height="58" rx="17"/><rect class="icono" x="196" y="260" width="58" height="58" rx="17"/><rect class="icono" x="276" y="260" width="58" height="58" rx="17"/>
+<g transform="translate(16 352)"><rect class="tarjeta viva" width="328" height="160" rx="22"/><path class="llama" d="M12.5 1.5C13.5 5.5 19 8.5 19 14.8A7 7.2 0 1 1 5 14.8C5 11.5 6.5 9 8 7.5C8.3 9.3 9 10.3 10 10.8C9.8 7.5 10.5 4 12.5 1.500ZM12 13C13.800 14.700 15 16 15 17.700A3 3 0 1 1 9 17.700C9 16 10.300 14.600 12 13Z" transform="translate(18 20.35) scale(1.2272727272727273)"/><text class="cifras" x="51.75" y="46" font-size="27">12 days</text><rect class="lleno" x="18" y="72" width="34" height="64" rx="15"/><text class="dia" x="35" y="101" font-size="15">W</text><path class="hecho" d="M28 117l5 5 9-10"/><rect class="lleno" x="57" y="72" width="34" height="64" rx="15"/><text class="dia" x="74" y="101" font-size="15">T</text><path class="hecho" d="M67 117l5 5 9-10"/><rect class="lleno" x="96" y="72" width="34" height="64" rx="15"/><text class="dia" x="113" y="101" font-size="15">F</text><path class="hecho" d="M106 117l5 5 9-10"/><rect class="lleno" x="135" y="72" width="34" height="64" rx="15"/><text class="dia" x="152" y="101" font-size="15">S</text><path class="hecho" d="M145 117l5 5 9-10"/><rect class="lleno" x="174" y="72" width="34" height="64" rx="15"/><text class="dia" x="191" y="101" font-size="15">S</text><path class="hecho" d="M184 117l5 5 9-10"/><svg x="228" y="36" width="84" height="94.5" class="pua " viewBox="28 18 144 162" aria-hidden="true">
+<path class="cuerpo" d="M100 24C122 24 142 27 154 32.5C162 36.3 165 41 165 49C165 74 155 116 115 164C110 170 105.5 174 100 174C94.5 174 90 170 85 164C45 116 35 74 35 49C35 41 38 36.3 46 32.5C58 27 78 24 100 24Z"/>
+<path class="brillo" d="M49 54Q53 42 74 39"/>
+<ellipse class="mejilla" cx="64" cy="99" rx="8" ry="5"/><ellipse class="mejilla" cx="136" cy="99" rx="8" ry="5"/>
+<g class="contenta"><g class="ojos"><circle cx="78" cy="82" r="7.5"/><circle cx="122" cy="82" r="7.5"/><circle class="luz" cx="80.5" cy="79" r="2.4"/><circle class="luz" cx="124.5" cy="79" r="2.4"/></g><path class="trazo" d="M88 101Q100 113 112 101"/></g>
+<g class="celebra"><path class="trazo" d="M69 86Q78 73 87 86M113 86Q122 73 131 86"/><path d="M86 100H114Q113 119 100 119Q87 119 86 100Z"/></g>
+</svg></g>
+<g transform="translate(16 536)"><rect class="tarjeta" width="328" height="160" rx="22"/><svg x="16" y="16" width="222" height="128" class="mapa" viewBox="0 0 237 137" aria-hidden="true"><g style="--x:0"><rect class="c0" x="0" y="0" width="17" height="17" rx="4"/><rect class="c1" x="0" y="20" width="17" height="17" rx="4"/><rect class="c2" x="0" y="40" width="17" height="17" rx="4"/><rect class="c0" x="0" y="60" width="17" height="17" rx="4"/><rect class="c3" x="0" y="80" width="17" height="17" rx="4"/><rect class="c1" x="0" y="100" width="17" height="17" rx="4"/><rect class="c4" x="0" y="120" width="17" height="17" rx="4"/></g><g style="--x:1"><rect class="c3" x="20" y="0" width="17" height="17" rx="4"/><rect class="c3" x="20" y="20" width="17" height="17" rx="4"/><rect class="c2" x="20" y="40" width="17" height="17" rx="4"/><rect class="c1" x="20" y="60" width="17" height="17" rx="4"/><rect class="c4" x="20" y="80" width="17" height="17" rx="4"/><rect class="c2" x="20" y="100" width="17" height="17" rx="4"/><rect class="c3" x="20" y="120" width="17" height="17" rx="4"/></g><g style="--x:2"><rect class="c1" x="40" y="0" width="17" height="17" rx="4"/><rect class="c0" x="40" y="20" width="17" height="17" rx="4"/><rect class="c4" x="40" y="40" width="17" height="17" rx="4"/><rect class="c3" x="40" y="60" width="17" height="17" rx="4"/><rect class="c0" x="40" y="80" width="17" height="17" rx="4"/><rect class="c4" x="40" y="100" width="17" height="17" rx="4"/><rect class="c2" x="40" y="120" width="17" height="17" rx="4"/></g><g style="--x:3"><rect class="c3" x="60" y="0" width="17" height="17" rx="4"/><rect class="c2" x="60" y="20" width="17" height="17" rx="4"/><rect class="c1" x="60" y="40" width="17" height="17" rx="4"/><rect class="c4" x="60" y="60" width="17" height="17" rx="4"/><rect class="c2" x="60" y="80" width="17" height="17" rx="4"/><rect class="c3" x="60" y="100" width="17" height="17" rx="4"/><rect class="c0" x="60" y="120" width="17" height="17" rx="4"/></g><g style="--x:4"><rect class="c0" x="80" y="0" width="17" height="17" rx="4"/><rect class="c4" x="80" y="20" width="17" height="17" rx="4"/><rect class="c3" x="80" y="40" width="17" height="17" rx="4"/><rect class="c2" x="80" y="60" width="17" height="17" rx="4"/><rect class="c3" x="80" y="80" width="17" height="17" rx="4"/><rect class="c0" x="80" y="100" width="17" height="17" rx="4"/><rect class="c1" x="80" y="120" width="17" height="17" rx="4"/></g><g style="--x:5"><rect class="c2" x="100" y="0" width="17" height="17" rx="4"/><rect class="c4" x="100" y="20" width="17" height="17" rx="4"/><rect class="c0" x="100" y="40" width="17" height="17" rx="4"/><rect class="c1" x="100" y="60" width="17" height="17" rx="4"/><rect class="c4" x="100" y="80" width="17" height="17" rx="4"/><rect class="c4" x="100" y="100" width="17" height="17" rx="4"/><rect class="c3" x="100" y="120" width="17" height="17" rx="4"/></g><g style="--x:6"><rect class="c2" x="120" y="0" width="17" height="17" rx="4"/><rect class="c1" x="120" y="20" width="17" height="17" rx="4"/><rect class="c3" x="120" y="40" width="17" height="17" rx="4"/><rect class="c0" x="120" y="60" width="17" height="17" rx="4"/><rect class="c4" x="120" y="80" width="17" height="17" rx="4"/><rect class="c2" x="120" y="100" width="17" height="17" rx="4"/><rect class="c4" x="120" y="120" width="17" height="17" rx="4"/></g><g style="--x:7"><rect class="c4" x="140" y="0" width="17" height="17" rx="4"/><rect class="c3" x="140" y="20" width="17" height="17" rx="4"/><rect class="c4" x="140" y="40" width="17" height="17" rx="4"/><rect class="c3" x="140" y="60" width="17" height="17" rx="4"/><rect class="c2" x="140" y="80" width="17" height="17" rx="4"/><rect class="c4" x="140" y="100" width="17" height="17" rx="4"/><rect class="c2" x="140" y="120" width="17" height="17" rx="4"/></g><g style="--x:8"><rect class="c4" x="160" y="0" width="17" height="17" rx="4"/><rect class="c4" x="160" y="20" width="17" height="17" rx="4"/><rect class="c2" x="160" y="40" width="17" height="17" rx="4"/><rect class="c4" x="160" y="60" width="17" height="17" rx="4"/><rect class="c1" x="160" y="80" width="17" height="17" rx="4"/><rect class="c3" x="160" y="100" width="17" height="17" rx="4"/><rect class="c4" x="160" y="120" width="17" height="17" rx="4"/></g><g style="--x:9"><rect class="c1" x="180" y="0" width="17" height="17" rx="4"/><rect class="c2" x="180" y="20" width="17" height="17" rx="4"/><rect class="c4" x="180" y="40" width="17" height="17" rx="4"/><rect class="c3" x="180" y="60" width="17" height="17" rx="4"/><rect class="c3" x="180" y="80" width="17" height="17" rx="4"/><rect class="c1" x="180" y="100" width="17" height="17" rx="4"/><rect class="c4" x="180" y="120" width="17" height="17" rx="4"/></g><g style="--x:10"><rect class="c3" x="200" y="0" width="17" height="17" rx="4"/><rect class="c4" x="200" y="20" width="17" height="17" rx="4"/><rect class="c3" x="200" y="40" width="17" height="17" rx="4"/><rect class="c2" x="200" y="60" width="17" height="17" rx="4"/><rect class="c0" x="200" y="80" width="17" height="17" rx="4"/><rect class="c4" x="200" y="100" width="17" height="17" rx="4"/><rect class="c2" x="200" y="120" width="17" height="17" rx="4"/></g><g style="--x:11"><rect class="c2" x="220" y="0" width="17" height="17" rx="4"/><rect class="c3" x="220" y="20" width="17" height="17" rx="4"/><rect class="c1" x="220" y="40" width="17" height="17" rx="4"/><rect class="c4" x="220" y="60" width="17" height="17" rx="4"/><rect class="c3" x="220" y="80" width="17" height="17" rx="4"/><rect class="c4" x="220" y="100" width="17" height="17" rx="4"/><rect class="c1" x="220" y="120" width="17" height="17" rx="4"/></g></svg><path class="llama" d="M12.5 1.5C13.5 5.5 19 8.5 19 14.8A7 7.2 0 1 1 5 14.8C5 11.5 6.5 9 8 7.5C8.3 9.3 9 10.3 10 10.8C9.8 7.5 10.5 4 12.5 1.500ZM12 13C13.800 14.700 15 16 15 17.700A3 3 0 1 1 9 17.700C9 16 10.300 14.600 12 13Z" transform="translate(254 27) scale(0.9090909090909091)"/><text class="cifras" x="279" y="46" font-size="20">12</text><svg x="252" y="74" width="62" height="69.75" class="pua " viewBox="28 18 144 162" aria-hidden="true">
+<path class="cuerpo" d="M100 24C122 24 142 27 154 32.5C162 36.3 165 41 165 49C165 74 155 116 115 164C110 170 105.5 174 100 174C94.5 174 90 170 85 164C45 116 35 74 35 49C35 41 38 36.3 46 32.5C58 27 78 24 100 24Z"/>
+<path class="brillo" d="M49 54Q53 42 74 39"/>
+<ellipse class="mejilla" cx="64" cy="99" rx="8" ry="5"/><ellipse class="mejilla" cx="136" cy="99" rx="8" ry="5"/>
+<g class="contenta"><g class="ojos"><circle cx="78" cy="82" r="7.5"/><circle cx="122" cy="82" r="7.5"/><circle class="luz" cx="80.5" cy="79" r="2.4"/><circle class="luz" cx="124.5" cy="79" r="2.4"/></g><path class="trazo" d="M88 101Q100 113 112 101"/></g>
+<g class="celebra"><path class="trazo" d="M69 86Q78 73 87 86M113 86Q122 73 131 86"/><path d="M86 100H114Q113 119 100 119Q87 119 86 100Z"/></g>
+</svg></g>
+</svg><figcaption><strong>Widgets</strong>Four for your home screen: Akogi, Streak, Streak and week, and Practice map.</figcaption></figure>
 </div>
 </section>
 
@@ -206,34 +249,71 @@
 <svg class="borde abajo" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H100V120H0Z"/></svg>
 </section>
 
+<section class="pro">
+<div>
+<h2>Free or PRO, no subscription</h2>
+<p>You can use Akogi for free for as long as you like. Akogi PRO is a one-time payment, yours for life, that opens the whole chord change trainer and removes the song limit.</p>
+<p>You buy PRO inside the app through Google Play, which shows the price before you pay.</p>
+</div>
+<div>
+<table>
+<thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">PRO <small>One-time payment</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">Chord changes</th><td><span>C&nbsp;– G</span> only</td><td>Between all 36 chords</td></tr>
+<tr><th scope="row">Progressions</th><td>No</td><td>3 and 4 chords: <span>G&nbsp;– D&nbsp;– Em&nbsp;– C,</span> <span>Am&nbsp;– F&nbsp;– C&nbsp;– G</span> or your own</td></tr>
+<tr><th scope="row">Speed trainer</th><td>No</td><td>+2 or +5 BPM after each clean minute</td></tr>
+<tr><th scope="row">Daily plan and spaced reviews</th><td>No</td><td>Yes, about 5 minutes a day</td></tr>
+<tr><th scope="row">Listens to your guitar and counts the chords you get right</th><td>On <span>C&nbsp;– G</span></td><td>On every change</td></tr>
+<tr><th scope="row">Saved songs</th><td>Up to 3</td><td>Unlimited</td></tr>
+</tbody>
+</table>
+<h3>Included for everyone</h3>
+<ul>
+<li>Tuner, metronome, 36 chords, routine, streak, widgets and themes.</li>
+<li>All the song tools: transpose, capo, auto-scrolling lyrics, strumming metronome, section practice and a JSON backup file.</li>
+</ul>
+</div>
+<svg class="borde abajo" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H100V120H0Z"/></svg>
+</section>
+
 <section class="informacion">
 <div>
 <h2>Your data</h2>
 <dl>
-<dt>No account needed</dt><dd>You can use Akogi without signing up. The app saves everything on your phone and works offline. This website has no accounts and uses no cookies.</dd>
-<dt>Microphone</dt><dd>It’s only used while the tuner is on. The sound is never recorded or sent.</dd>
-<dt>Cloud backup, if you want it</dt><dd>In the app, sign in with Google to back up your practice. You can delete the account and its data at any time.</dd>
+<dt>No account, no connection</dt><dd>The app saves everything on your phone and never makes you sign up. This website has no accounts either, and uses no cookies.</dd>
+<dt>Cloud backup, if you want it</dt><dd>Sign in with Google and the app backs up your profile, routine, sessions and trainer results in Supabase. You can delete the account and its data from the app.</dd>
+<dt>Your songs</dt><dd>They stay on your phone: they aren’t part of the cloud backup. To back them up, save a file with “Export JSON”.</dd>
+<dt>Microphone</dt><dd>It’s only used while the tuner is on or the trainer is listening to you. The sound is never recorded or sent.</dd>
+<dt>No tracking</dt><dd>The app has no analytics and never sends errors on its own. If you want to report a problem, you review the message and send it yourself.</dd>
 </dl>
 <p class="enlaces"><a href="./privacy/">Privacy policy</a><a href="./delete-account/">Delete account and data</a></p>
 </div>
 <div>
 <h2>Frequently asked questions</h2>
 <details><summary>Where does it work?</summary><p>The app works on phones with Android 8.0 or later. The tuner, metronome and chords on this website work in the browser on your computer, tablet or phone.</p></details>
-<details><summary>How are the website and the app different?</summary><p>The website only has the tuner, the metronome and the chords. The routine, streak, themes, reminders, widgets and cloud backup are in the Android app.</p></details>
-<details><summary>Which tuning does it use?</summary><p>Standard tuning: E A D G B E. On the website, the reference A is 440 Hz; in the app you can set it between 432 and 444 Hz.</p></details>
-<details><summary>How do I move my practice to another phone?</summary><p>Sign in to the app with the same Google account on both. Without an account, choose Export JSON on the first one and Import JSON on the second; you’ll find them in Settings, under Data.</p></details>
+<details><summary>How much does it cost?</summary><p>The website and the app are free. Akogi PRO is optional: a single payment inside the app, with no subscription, and it’s yours for life.</p></details>
+<details><summary>How are the website and the app different?</summary><p>The website only has the tuner, the metronome and the chords. The routine, streak, chord change trainer, songs, themes, notifications, widgets and cloud backup are in the Android app.</p></details>
+<details><summary>Which tunings does it have?</summary><p>The app has three: standard (E A D G B E), Drop D and E♭ Standard, with a reference A from 432 to 444 Hz. The website uses standard tuning, with A at 440 Hz.</p></details>
+<details><summary>How do I move my practice to another phone?</summary><p>Sign in to the app with the same Google account on both. Songs aren’t stored in the cloud: to bring them along, or if you don’t use an account, choose Export JSON on the first phone and Import JSON on the second. You’ll find them in Settings, under Data.</p></details>
 <details><summary>How do I get help?</summary><p>See the <a href="./support/">help page</a> or write to <a href="mailto:rottioris@gmail.com">rottioris@gmail.com</a>.</p></details>
 </div>
 </section>
 </main>
 <footer>
-<div class="cierre"><svg class="pua media" viewBox="28 18 144 162" aria-hidden="true">
+<section class="cierre" id="descarga">
+<svg class="pua media" viewBox="28 18 144 162" aria-hidden="true">
 <path class="cuerpo" d="M100 24C122 24 142 27 154 32.5C162 36.3 165 41 165 49C165 74 155 116 115 164C110 170 105.5 174 100 174C94.5 174 90 170 85 164C45 116 35 74 35 49C35 41 38 36.3 46 32.5C58 27 78 24 100 24Z"/>
 <path class="brillo" d="M49 54Q53 42 74 39"/>
 <ellipse class="mejilla" cx="64" cy="99" rx="8" ry="5"/><ellipse class="mejilla" cx="136" cy="99" rx="8" ry="5"/>
 <g class="contenta"><g class="ojos"><circle cx="78" cy="82" r="7.5"/><circle cx="122" cy="82" r="7.5"/><circle class="luz" cx="80.5" cy="79" r="2.4"/><circle class="luz" cx="124.5" cy="79" r="2.4"/></g><path class="trazo" d="M88 101Q100 113 112 101"/></g>
 <g class="celebra"><path class="trazo" d="M69 86Q78 73 87 86M113 86Q122 73 131 86"/><path d="M86 100H114Q113 119 100 119Q87 119 86 100Z"/></g>
-</svg><p class="acciones"><a class="boton" href="mailto:rottioris@gmail.com?subject=I%20want%20to%20try%20Akogi">Try it early</a><span>Coming soon to Google Play</span></p></div>
+</svg>
+<div>
+<h2>Coming soon to Google Play</h2>
+<p>Write to us and we’ll add you to the testers list. You need a phone with Android 8.0 or later.</p>
+<p class="acciones"><a class="boton" href="mailto:rottioris@gmail.com?subject=I%20want%20to%20try%20Akogi">Try it early</a></p>
+</div>
+</section>
 <nav aria-label="Contact">
 <a href="./tuner/">Tuner</a>
 <a href="./metronome/">Metronome</a>
