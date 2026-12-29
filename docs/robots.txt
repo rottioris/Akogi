@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rottioris.github.io/Akogi/sitemap.xml
