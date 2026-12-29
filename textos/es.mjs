@@ -3,6 +3,8 @@ export default {
   titulo: 'Akogi: Afinador y Acordes',
   buscador: 'Akogi: Afinador de guitarra, metrónomo y acordes',
   descripcion: 'Afinador con micrófono, metrónomo y 36 acordes de guitarra, gratis y en el navegador. La app para Android añade una rutina diaria y tu racha de práctica.',
+  /** Título para los buscadores de las páginas cuyo nombre es demasiado corto. */
+  titulos: { support: 'Ayuda: afinador, avisos y widgets' },
   /** Descripciones para los buscadores. */
   descripciones: {
     privacy: 'Qué datos usa Akogi, dónde se guardan, con quién se comparten y cómo eliminarlos. El sonido del afinador no se graba ni se envía.',
@@ -15,12 +17,16 @@ export default {
   saltar: 'Ir al contenido',
   idioma: 'Idioma',
   lema: 'Afina, practica y vuelve mañana.',
-  entrada: 'Akogi es una app con afinador, metrónomo, acordes y una rutina diaria para practicar guitarra. El afinador, el metrónomo y los acordes también se usan en esta web, sin instalar nada.',
+  entrada: 'Afinador, metrónomo, 36 acordes y una rutina diaria para practicar guitarra en Android, sin cuenta y sin conexión. El afinador, el metrónomo y los acordes también se usan en esta web, sin instalar nada.',
   usar: { afinador: 'Afinar mi guitarra', metronomo: 'Abrir el metrónomo', acordes: 'Ver todos los acordes' },
   pronto: 'Próximamente en Google Play',
   descargar: 'Descargar en Google Play',
   probar: 'Quiero probarla antes',
   asuntoProbar: 'Quiero probar Akogi',
+  /** Insignia de Google Play: antes de publicar la app y después. Debajo va «Google Play». */
+  insignia: ['Próximamente en', 'Descargar en'],
+  publicada: 'Akogi ya está en Google Play',
+  probarDetalle: 'Escríbenos y te añadiremos a la lista de probadores. Necesitas un teléfono con Android 8.0 o posterior.',
   cuerdas: 'Toca las cuerdas. Están afinadas.',
   cuerda: (n, nota) => `Cuerda ${n}, ${nota}`,
   notas: ['Mi', 'La', 'Re', 'Sol', 'Si', 'Mi'],
@@ -94,13 +100,41 @@ export default {
     detalle: { inicio: ', de la 6ª a la 1ª cuerda: ', apagada: 'apagada', aire: 'al aire', pisada: 'traste {n}', coma: ', ' },
   },
   practica: {
-    titulo: 'Mantén viva tu racha',
+    titulo: 'Así es la app',
     parrafos: [
-      'En la app de Android, crea tu rutina, marca cada tarea y registra tus sesiones. Tu racha y el mapa de las últimas 12 semanas muestran cuánto has practicado.',
-      'También puedes verlos en la pantalla de inicio del teléfono, sin abrir la app, y activar recordatorios, un mensaje de ánimo al día y un resumen semanal.',
+      'Además de las tres herramientas, la app para Android te ayuda a practicar cada día: crea tu rutina, marca cada tarea y mira crecer tu racha. Todo lo que ves aquí es gratis.',
+      'Los avisos no agobian. De 22:00 a 8:00 no suena ninguno, salvo que pongas ahí tu recordatorio, y si dejas de tocar se callan a los 7 días, hasta que vuelvas a abrir Akogi.',
     ],
-    rutina: 'Rutina diaria con tareas de práctica, algunas ya marcadas.',
-    racha: 'Perfil con una racha de 12 días, el avance de hoy y el mapa de práctica.',
+    galeria: 'Capturas de la app',
+    /** Nombre, explicación y texto alternativo de cada captura. */
+    vistas: {
+      afinador: ['Afinador', 'Estándar, Drop D o E♭ estándar. En Auto reconoce la cuerda; en Manual la fijas tú. El La de referencia va de 432 a 444 Hz.', 'Afinador con la cuerda La afinada, las tres afinaciones y el clavijero con sus seis cuerdas.'],
+      metronomo: ['Metrónomo', 'En 2/4, 3/4, 4/4 y 6/8, de 30 a 240 BPM. Marca el tempo con el dedo y siente cada pulso con la vibración.', 'Metrónomo de péndulo a 96 BPM, con los compases y los botones Iniciar y Marcar tempo.'],
+      acordes: ['36 acordes', 'Mayores, menores y de séptima, escritos como C D E o Do Re Mi. Con modo zurdo.', 'Acorde de Do mayor en el diapasón y en la mano, con un color distinto para cada dedo.'],
+      rutina: ['Rutina diaria', 'Tus tareas de hoy, con sus minutos. Márcalas al terminar y la sesión se anota sola.', 'Rutina de hoy con cuatro tareas de práctica, dos de ellas ya marcadas.'],
+      perfil: ['Racha y mapa', 'Los días seguidos que llevas, lo que falta para tu meta de hoy y tus últimas 12 semanas.', 'Perfil con una racha de 12 días, el avance de hoy y el mapa de práctica de 12 semanas.'],
+      widgets: ['Widgets', 'Cuatro para la pantalla de inicio: Akogi, Racha, Racha y semana, y Mapa de práctica.', 'Los cuatro widgets de Akogi en la pantalla de inicio, con la racha, la semana y el mapa de práctica.'],
+    },
+  },
+  pro: {
+    titulo: 'Gratis o PRO, sin suscripción',
+    texto: 'Akogi se puede usar gratis todo el tiempo que quieras. Akogi PRO es un pago único, de por vida, que abre el entrenador de cambios entero y quita el límite de canciones.',
+    columnas: ['Función', 'Gratis', 'PRO'],
+    pago: 'Pago único',
+    filas: [
+      ['Cambios de acorde', 'Solo C – G', 'Entre los 36 acordes'],
+      ['Progresiones', 'No', 'De 3 y 4 acordes: G – D – Em – C, Am – F – C – G o las que tú armes'],
+      ['Tempo que sube solo', 'No', '+2 o +5 BPM tras cada minuto limpio'],
+      ['Plan diario y repasos', 'No', 'Sí, unos 5 minutos al día'],
+      ['Escucha tu guitarra y cuenta los acordes que salen', 'En C – G', 'En todos los cambios'],
+      ['Canciones guardadas', 'Hasta 3', 'Sin límite'],
+    ],
+    todos: 'Incluido para todos',
+    incluido: [
+      'Afinador, metrónomo, 36 acordes, rutina, racha, widgets y temas.',
+      'Las herramientas de canciones: cambiar el tono, cejilla, letra que avanza sola, metrónomo con rasgueo, práctica por partes y copia en un archivo JSON.',
+    ],
+    nota: 'PRO se compra dentro de la app con Google Play, que muestra el precio antes de pagar.',
   },
   temas: {
     titulo: 'Hazla tuya',
@@ -113,18 +147,21 @@ export default {
   datos: {
     titulo: 'Tus datos',
     puntos: [
-      ['Sin cuenta', 'Puedes usar Akogi sin registrarte. La app lo guarda todo en tu teléfono y funciona sin conexión. Esta web no tiene cuentas ni usa cookies.'],
-      ['Micrófono', 'Solo se usa mientras el afinador está activo. El sonido no se graba ni se envía.'],
-      ['Copia en la nube, si quieres', 'En la app, inicia sesión con Google para guardar tu práctica. Puedes eliminar la cuenta y sus datos cuando quieras.'],
+      ['Sin cuenta y sin conexión', 'La app lo guarda todo en tu teléfono y no te pide registrarte. Esta web tampoco tiene cuentas ni usa cookies.'],
+      ['Copia en la nube, si quieres', 'Inicia sesión con Google y la app guarda en Supabase tu perfil, tu rutina, tus sesiones y tus resultados del entrenador. Puedes eliminar la cuenta y sus datos desde la app.'],
+      ['Tus canciones', 'Se quedan en tu teléfono: no van en la copia de la nube. Para respaldarlas, guarda un archivo con «Exportar JSON».'],
+      ['Micrófono', 'Solo se usa mientras el afinador está activo o el entrenador te escucha. El sonido no se graba ni se envía.'],
+      ['Sin rastreo', 'La app no lleva analítica ni envía errores por su cuenta. Si quieres reportar un problema, revisas el mensaje y lo mandas tú.'],
     ],
   },
   preguntas: {
     titulo: 'Preguntas frecuentes',
     lista: [
       ['¿Dónde funciona?', 'La app, en teléfonos con Android 8.0 o posterior. El afinador, el metrónomo y los acordes de esta web, en el navegador del ordenador, la tableta o el teléfono.'],
-      ['¿En qué se diferencian la web y la app?', 'La web solo tiene el afinador, el metrónomo y los acordes. La rutina, la racha, los temas, los recordatorios, los widgets y la copia en la nube están en la app de Android.'],
-      ['¿Qué afinación usa?', 'La estándar: Mi La Re Sol Si Mi. En la web, el La de referencia es de 440 Hz; en la app puedes ajustarlo entre 432 y 444 Hz.'],
-      ['¿Cómo paso mi práctica a otro teléfono?', 'Inicia sesión en la app con la misma cuenta de Google en los dos. Sin cuenta, elige Exportar JSON en el primero e Importar JSON en el segundo; están en Ajustes, en Datos.'],
+      ['¿Cuánto cuesta?', 'La web y la app son gratis. Akogi PRO es opcional: un solo pago dentro de la app, sin suscripción, y es tuyo de por vida.'],
+      ['¿En qué se diferencian la web y la app?', 'La web solo tiene el afinador, el metrónomo y los acordes. La rutina, la racha, el entrenador de cambios, las canciones, los temas, los avisos, los widgets y la copia en la nube están en la app para Android.'],
+      ['¿Qué afinaciones tiene?', 'La app, tres: estándar (Mi La Re Sol Si Mi), Drop D y E♭ estándar, con un La de referencia de 432 a 444 Hz. La web usa la estándar, con el La a 440 Hz.'],
+      ['¿Cómo paso mi práctica a otro teléfono?', 'Inicia sesión en la app con la misma cuenta de Google en los dos. Las canciones no van en la nube: para llevarlas, o si no usas una cuenta, elige Exportar JSON en el primero e Importar JSON en el segundo. Están en Ajustes, en Datos.'],
       ['¿Cómo pido ayuda?', (correo, ayuda) => `Mira la <a href="${ayuda}">página de ayuda</a> o escribe a ${correo}.`],
     ],
   },
