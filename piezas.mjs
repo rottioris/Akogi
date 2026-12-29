@@ -24,6 +24,28 @@ export const mapa = () =>
     `<g style="--x:${x}">${MAPA.map((fila, y) => `<rect class="c${fila[x]}" x="${x * 20}" y="${y * 20}" width="17" height="17" rx="4"/>`).join('')}</g>`,
   ).join('')}</svg>`
 
+const LLAMA =
+  'M12.5 1.5C13.5 5.5 19 8.5 19 14.8A7 7.2 0 1 1 5 14.8C5 11.5 6.5 9 8 7.5C8.3 9.3 9 10.3 10 10.8C9.8 7.5 10.5 4 12.5 1.500ZM12 13C13.800 14.700 15 16 15 17.700A3 3 0 1 1 9 17.700C9 16 10.300 14.600 12 13Z'
+
+/** Dibujo de los cuatro widgets en la pantalla de inicio, para la galería mientras no haya captura. */
+export const widgets = (t, idioma, alt) => {
+  const tarjeta = (x, y, ancho, alto, viva, dentro) =>
+    `<g transform="translate(${x} ${y})"><rect class="tarjeta${viva ? ' viva' : ''}" width="${ancho}" height="${alto}" rx="22"/>${dentro}</g>`
+  const mascota = (x, y, ancho) => pua('').replace('<svg', `<svg x="${x}" y="${y}" width="${ancho}" height="${ancho * 1.125}"`)
+  const racha = (x, y, letra, texto) =>
+    `<path class="llama" d="${LLAMA}" transform="translate(${x} ${y - letra * 0.95}) scale(${letra / 22})"/><text class="cifras" x="${x + letra * 1.25}" y="${y}" font-size="${letra}">${texto}</text>`
+  // Cinco días que acaban en domingo, con la inicial de cada idioma.
+  const dias = [3, 4, 5, 6, 7].map((d) => new Intl.DateTimeFormat(idioma, { weekday: 'narrow', timeZone: 'UTC' }).format(Date.UTC(2024, 0, d)))
+  return `<svg class="telefono dibujo" data-theme="hinoki" viewBox="0 0 360 780" role="img" aria-label="${alt}">
+<rect class="pared" width="360" height="780"/>
+${tarjeta(16, 56, 328, 88, true, `${mascota(16, 14, 62)}${racha(96, 42, 25, t.temas.dias)}<rect class="carril" x="96" y="58" width="208" height="10" rx="5"/><rect class="lleno" x="96" y="58" width="166" height="10" rx="5"/>`)}
+${tarjeta(16, 168, 156, 160, true, `${racha(44, 48, 32, '12')}${mascota(42, 64, 72)}`)}
+${[0, 1, 2, 3].map((i) => `<rect class="icono" x="${196 + (i % 2) * 80}" y="${176 + (i >> 1) * 84}" width="58" height="58" rx="17"/>`).join('')}
+${tarjeta(16, 352, 328, 160, true, `${racha(18, 46, 27, t.temas.dias)}${dias.map((d, i) => `<rect class="lleno" x="${18 + i * 39}" y="72" width="34" height="64" rx="15"/><text class="dia" x="${35 + i * 39}" y="101" font-size="15">${d}</text><path class="hecho" d="M${28 + i * 39} 117l5 5 9-10"/>`).join('')}${mascota(228, 36, 84)}`)}
+${tarjeta(16, 536, 328, 160, false, `${mapa().replace('<svg', '<svg x="16" y="16" width="222" height="128"')}${racha(254, 46, 20, '12')}${mascota(252, 74, 62)}`)}
+</svg>`
+}
+
 export const guitarra = (t) => `<div class="guitarra">
 <div class="cuerdas">
 ${CUERDAS.map((_, i) => {
