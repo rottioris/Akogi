@@ -1,6 +1,6 @@
 // Crea las páginas de docs/ a partir de textos/, guias/ y legal/. Uso: node generar.mjs
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { PUA, acordes, afinador, borde, filas, guitarra, mapa, metronomo, paginaAcordes, paginaAfinador, paginaMetronomo, pua } from './piezas.mjs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { PUA, acordes, afinador, borde, filas, guitarra, mapa, metronomo, paginaAcordes, paginaAfinador, paginaMetronomo, pua, widgets } from './piezas.mjs'
 import en from './textos/en.mjs'
 import es from './textos/es.mjs'
 import ja from './textos/ja.mjs'
@@ -8,7 +8,11 @@ import pt from './textos/pt.mjs'
 
 const WEB = 'https://rottioris.github.io/Akogi/'
 const CORREO = 'rottioris@gmail.com'
-/** Enlace de la ficha de Google Play. Vacío mientras la app no esté publicada. */
+/**
+ * Enlace de la ficha de Google Play. Es lo único que hay que cambiar el día que se publique la app:
+ *   const PLAY = 'https://play.google.com/store/apps/details?id=com.akogi.app'
+ * Vacío, la web dice «Próximamente en Google Play» y las insignias llevan a la lista de probadores.
+ */
 const PLAY = ''
 /** Código de Google Search Console para demostrar que la web es nuestra. Vacío mientras no se use. */
 const VERIFICACION = ''
@@ -53,6 +57,8 @@ function pagina({ idioma, ruta, titulo, descripcion, clase, cuerpo, guion, esque
   const enlace = (i, p = '') => raiz + carpeta(i, p) + (i === 'en' && !p ? '#en' : '')
   const esLegal = LEGALES.some(([p]) => p === ruta)
   const menu = esLegal ? t.secciones : t.herramientas
+  const imagen = `${WEB}img/${idioma}-${previa}.png`
+  const alt = escapar(previa === 'inicio' ? t.lema.replace(/<wbr>/g, '') : t[ruta].titulo)
   const html = `<!doctype html>
 <html lang="${idioma}">
 <head>
@@ -67,17 +73,23 @@ ${Object.keys(IDIOMAS).map((i) => `<link rel="alternate" hreflang="${i}" href="$
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akogi">
 <meta property="og:locale" content="${t.local}">
+${Object.values(IDIOMAS).filter((o) => o !== t).map((o) => `<meta property="og:locale:alternate" content="${o.local}">`).join('\n')}
 <meta property="og:title" content="${escapar(titulo)}">
 <meta property="og:description" content="${escapar(descripcion)}">
 <meta property="og:url" content="${url(idioma, ruta)}">
-<meta property="og:image" content="${WEB}img/${idioma}-${previa}.png">
+<meta property="og:image" content="${imagen}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${escapar(previa === 'inicio' ? t.lema : t[ruta].titulo)}">
+<meta property="og:image:alt" content="${alt}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapar(titulo)}">
+<meta name="twitter:description" content="${escapar(descripcion)}">
+<meta name="twitter:image" content="${imagen}">
+<meta name="twitter:image:alt" content="${alt}">
 <link rel="icon" href="${raiz}img/icono.png">
 <link rel="apple-touch-icon" href="${raiz}img/icono-ios.png">
 <link rel="stylesheet" href="${raiz}estilo.css">
+<script src="${raiz}js/cambio.js"></script>
 <script type="module" src="${raiz}js/${guion}"></script>
 ${VISITAS && `<script type="module" src="${raiz}js/visitas.js" data-cuenta="https://${VISITAS}.goatcounter.com/count"></script>\n`}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': esquema })}</script>
 ${cabeza}</head>
@@ -110,13 +122,35 @@ ${LEGALES.map(([p, nombre]) => `<a href="${enlace(idioma, p)}">${t[nombre]}</a>`
   writeFileSync(`docs/${aqui}index.html`, html)
 }
 
-const telefono = (raiz, idioma, imagen, alt) =>
-  `<img class="telefono" src="${raiz}img/${idioma}-${imagen}.webp" width="640" height="1185" alt="${escapar(alt)}" loading="lazy">`
+/** Insignia de Google Play. Mientras la app no esté publicada, baja a la llamada del final. */
+const insignia = (t) =>
+  `<a class="tienda" href="${PLAY || '#descarga'}"><svg viewBox="28 18 144 162" aria-hidden="true"><path d="${PUA}"/></svg><span><small>${t.insignia[PLAY ? 1 : 0]}</small> Google Play</span></a>`
 
-const descarga = (t) =>
-  PLAY
-    ? `<p class="acciones"><a class="boton" href="${PLAY}">${t.descargar}</a></p>`
-    : `<p class="acciones"><a class="boton" href="${correo(t.asuntoProbar)}">${t.probar}</a><span>${t.pronto}</span></p>`
+/** Llamada del final de la portada. */
+const cierre = (t) => `<section class="cierre" id="descarga">
+${pua('media')}
+<div>
+<h2>${PLAY ? t.publicada : t.pronto}</h2>
+${PLAY ? `<p class="acciones">${insignia(t)}</p>` : `<p>${t.probarDetalle}</p>\n<p class="acciones"><a class="boton" href="${correo(t.asuntoProbar)}">${t.probar}</a></p>`}
+</div>
+</section>
+`
+
+/** Capturas de la galería: docs/img/{idioma}-app-{vista}.webp, de 600 × 1300. */
+const captura = (idioma, vista) => `img/${idioma}-app-${vista}.webp`
+const hayCaptura = (idioma, vista) => existsSync(`docs/${captura(idioma, vista)}`)
+
+/** Una captura con su explicación. Mientras falte la de los widgets, va su dibujo. */
+const figura = (t, idioma, raiz) => ([vista, [titulo, texto, alt]]) => {
+  if (!hayCaptura(idioma, vista) && vista !== 'widgets') throw new Error(`Falta docs/${captura(idioma, vista)}`)
+  const imagen = hayCaptura(idioma, vista)
+    ? `<img class="telefono" src="${raiz}${captura(idioma, vista)}" width="600" height="1300" alt="${escapar(alt)}" loading="lazy" decoding="async">`
+    : widgets(t, idioma, escapar(alt))
+  return `<figure>${imagen}<figcaption><strong>${titulo}</strong>${texto}</figcaption></figure>`
+}
+
+/** «C – G» o «G – D – Em – C»: si cabe en una línea, no se parte. */
+const CAMBIO = /[A-G]m?(?: – [A-G]m?)+[,、]?/g
 
 const portada = (idioma) => (t, raiz, enlace) => {
   const [controles, diapason] = acordes(t)
@@ -126,7 +160,7 @@ const portada = (idioma) => (t, raiz, enlace) => {
 <div class="presentacion">
 <h1>${t.lema}</h1>
 <p>${t.entrada}</p>
-<p class="acciones"><a class="boton" href="${abrir.afinador}">${t.usar.afinador}</a>${PLAY ? `<a href="${PLAY}">${t.descargar}</a>` : `<span>${t.pronto}</span>`}</p>
+<p class="acciones">${insignia(t)}<a class="boton claro" href="${abrir.afinador}">${t.usar.afinador}</a></p>
 </div>
 ${guitarra(t)}
 </section>
@@ -161,13 +195,12 @@ ${diapason}
 
 <section class="practica">
 ${borde()}
-<div>
 <h2>${t.practica.titulo}</h2>
+<div>
 ${t.practica.parrafos.map((p) => `<p>${p}</p>`).join('\n')}
 </div>
-<div class="pareja">
-${telefono(raiz, idioma, 'racha', t.practica.racha)}
-${telefono(raiz, idioma, 'rutina', t.practica.rutina)}
+<div class="galeria" role="region" aria-label="${t.practica.galeria}" tabindex="0">
+${Object.entries(t.practica.vistas).map(figura(t, idioma, raiz)).join('\n')}
 </div>
 </section>
 
@@ -187,6 +220,27 @@ ${pua('media')}
 <p class="racha">${t.temas.racha}</p>
 <div class="avance"><i></i><span>12 / 15 min</span></div>
 ${mapa()}
+</div>
+${borde('abajo')}
+</section>
+
+<section class="pro">
+<div>
+<h2>${t.pro.titulo}</h2>
+<p>${t.pro.texto}</p>
+<p>${t.pro.nota}</p>
+</div>
+<div>
+<table>
+<thead><tr><th scope="col">${t.pro.columnas[0]}</th><th scope="col">${t.pro.columnas[1]}</th><th scope="col">${t.pro.columnas[2]} <small>${t.pro.pago}</small></th></tr></thead>
+<tbody>
+${t.pro.filas.map(([funcion, ...celdas]) => `<tr><th scope="row">${funcion}</th>${celdas.map((c) => `<td>${c.replace(CAMBIO, (acordes) => `<span>${acordes.replaceAll(' –', '&nbsp;–')}</span>`)}</td>`).join('')}</tr>`).join('\n')}
+</tbody>
+</table>
+<h3>${t.pro.todos}</h3>
+<ul>
+${t.pro.incluido.map((p) => `<li>${p}</li>`).join('\n')}
+</ul>
 </div>
 ${borde('abajo')}
 </section>
@@ -231,11 +285,18 @@ for (const [idioma, t] of Object.entries(IDIOMAS)) {
   const salto = `<script>if(!location.hash){const i=(navigator.language||'').slice(0,2);if(['es','pt','ja'].includes(i))location.replace(i+'/')}</script>\n`
   const app = {
     '@type': 'MobileApplication',
-    name: en.titulo,
+    '@id': `${WEB}#app`,
+    name: t.titulo,
     description: t.entrada,
+    url: url(idioma, ''),
+    image: `${WEB}img/${idioma}-inicio.png`,
+    screenshot: Object.keys(t.practica.vistas).filter((v) => hayCaptura(idioma, v)).map((v) => WEB + captura(idioma, v)),
     operatingSystem: 'Android 8.0+',
-    applicationCategory: 'MultimediaApplication',
-    offers: GRATIS,
+    applicationCategory: ['MultimediaApplication', 'EducationalApplication'],
+    applicationSubCategory: 'Music',
+    featureList: Object.values(t.practica.vistas).map(([titulo]) => titulo),
+    inLanguage: Object.keys(IDIOMAS),
+    offers: { ...GRATIS, description: t.pro.texto },
     author: { '@id': AUTOR['@id'] },
     ...(PLAY && { installUrl: PLAY }),
   }
@@ -249,7 +310,7 @@ for (const [idioma, t] of Object.entries(IDIOMAS)) {
     guion: 'akogi.js',
     esquema: [SITIO, AUTOR, app],
     cabeza: (idioma === 'en' ? salto : '') + (VERIFICACION && `<meta name="google-site-verification" content="${VERIFICACION}">\n`),
-    cierre: `<div class="cierre">${pua('media')}${descarga(t)}</div>\n`,
+    cierre: cierre(t),
   })
   for (const [ruta, seccion, herramienta, guion] of UTILES) {
     const { titulo, buscador, descripcion } = t[ruta]
@@ -283,7 +344,7 @@ for (const [idioma, t] of Object.entries(IDIOMAS)) {
   for (const [ruta, archivo] of LEGALES) {
     const texto = segunVisitas(readFileSync(`legal/${archivo}.${idioma}.html`, 'utf8').trim())
     const titulo = t[archivo]
-    pagina({ idioma, ruta, titulo: `${titulo} – Akogi`, descripcion: t.descripciones[ruta], clase: `legal ${archivo}`, cuerpo: legal(texto), guion: 'legal.js', esquema: [migas(idioma, ruta, titulo)] })
+    pagina({ idioma, ruta, titulo: `${t.titulos[ruta] ?? titulo} – Akogi`, descripcion: t.descripciones[ruta], clase: `legal ${archivo}`, cuerpo: legal(texto), guion: 'legal.js', esquema: [migas(idioma, ruta, titulo)] })
   }
 }
 
@@ -296,6 +357,9 @@ ${Object.keys(IDIOMAS).flatMap((i) => RUTAS.map((ruta) => `<url><loc>${url(i, ru
 </urlset>
 `,
 )
+
+// Los buscadores solo leen este archivo en la raíz de un dominio: contará cuando la web tenga el suyo.
+writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${WEB}sitemap.xml\n`)
 
 writeFileSync(
   'docs/404.html',
