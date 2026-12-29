@@ -15,6 +15,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akogi">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:title" content="Política de privacidad – Akogi">
 <meta property="og:description" content="Qué datos usa Akogi, dónde se guardan, con quién se comparten y cómo eliminarlos. El sonido del afinador no se graba ni se envía.">
 <meta property="og:url" content="https://rottioris.github.io/Akogi/es/privacy/">
@@ -23,9 +26,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Afina, practica y vuelve mañana.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Política de privacidad – Akogi">
+<meta name="twitter:description" content="Qué datos usa Akogi, dónde se guardan, con quién se comparten y cómo eliminarlos. El sonido del afinador no se graba ni se envía.">
+<meta name="twitter:image" content="https://rottioris.github.io/Akogi/img/es-inicio.png">
+<meta name="twitter:image:alt" content="Afina, practica y vuelve mañana.">
 <link rel="icon" href="../../img/icono.png">
 <link rel="apple-touch-icon" href="../../img/icono-ios.png">
 <link rel="stylesheet" href="../../estilo.css">
+<script src="../../js/cambio.js"></script>
 <script type="module" src="../../js/legal.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Akogi","item":"https://rottioris.github.io/Akogi/es/"},{"@type":"ListItem","position":2,"name":"Política de privacidad","item":"https://rottioris.github.io/Akogi/es/privacy/"}]}]}</script>
 </head>
@@ -57,11 +65,12 @@
 <p>Qué datos usa la app Akogi: Guitar Tuner &amp; Chords, desarrollada por rottioris / Mebuki, y qué puedes hacer con ellos.</p>
 <ul class="resumen">
 <li>Puedes usar Akogi sin cuenta. Tu práctica se queda en tu dispositivo.</li>
-<li>El afinador escucha la cuerda, pero no graba ni envía el sonido.</li>
+<li>El afinador y el entrenador escuchan tu guitarra, pero no graban ni envían el sonido.</li>
 <li>Si inicias sesión con Google, guardamos una copia de tu práctica. Puedes eliminarla cuando quieras.</li>
+<li>Tus canciones no se suben a la nube, y los errores solo nos llegan si tú los mandas.</li>
 <li>Akogi no tiene anuncios ni herramientas de análisis, y no vendemos tus datos.</li>
 </ul>
-<p class="fecha">Última actualización: 23 de diciembre de 2026</p>
+<p class="fecha">Última actualización: 28 de diciembre de 2026</p>
 </header>
 <div class="texto">
 <details class="indice"><summary>En esta página</summary><ul>
@@ -69,6 +78,8 @@
 <li><a href="#no-account">Si usas Akogi sin cuenta</a></li>
 <li><a href="#google">Si inicias sesión con Google</a></li>
 <li><a href="#microphone">Micrófono</a></li>
+<li><a href="#purchases">Compras</a></li>
+<li><a href="#errors">Errores y diagnóstico</a></li>
 <li><a href="#permissions">Permisos del teléfono</a></li>
 <li><a href="#sharing">Con quién se comparten</a></li>
 <li><a href="#security">Cómo los protegemos</a></li>
@@ -85,7 +96,8 @@
 <p>rottioris / Mebuki, desarrollador de Akogi. Esta política cubre la app para Android (<code>com.akogi.app</code>) y esta web, con su afinador, su metrónomo y sus acordes. Si tienes una duda sobre tus datos, escribe a <a href="mailto:rottioris@gmail.com">rottioris@gmail.com</a>.</p>
 
 <h2 id="no-account">Si usas Akogi sin cuenta</h2>
-<p>Tu nombre en la app, tus sesiones, tu rutina, tu racha y tus ajustes se guardan solo en tu dispositivo. Nosotros no los recibimos. Las notificaciones y los widgets también se crean ahí.</p>
+<p>Tu nombre en la app, tus sesiones, tu rutina, tus resultados del entrenador, tu racha y tus ajustes se guardan solo en tu dispositivo. Nosotros no los recibimos. Las notificaciones y los widgets también se crean ahí.</p>
+<p>Las canciones que importas o escribes se quedan solo en tu dispositivo, aunque inicies sesión: no se suben a la nube. Solo salen de él si las exportas o guardas un respaldo, en el lugar que tú elijas.</p>
 <p>Puedes borrar estos datos en Perfil → Ajustes → Datos → «Borrar datos locales», o desinstalando la app.</p>
 <p>Esta web no tiene cuentas y no guarda nada en tu navegador. Su afinador analiza el sonido del micrófono en tu dispositivo: no lo graba ni lo envía.</p>
 
@@ -95,7 +107,7 @@
 <thead><tr><th scope="col">Qué guardamos</th><th scope="col">Para qué</th></tr></thead>
 <tbody>
 <tr><th scope="row">De tu cuenta de Google: nombre, correo electrónico, enlace a tu foto de perfil e identificador de la cuenta</th><td>Crear tu cuenta de Akogi, reconocerte al entrar y mostrar tu nombre en la app.</td></tr>
-<tr><th scope="row">Tu práctica: sesiones (fecha, hora, tipo, minutos y notas) y rutina</th><td>Guardar la copia y llevarla a tus otros dispositivos.</td></tr>
+<tr><th scope="row">Tu práctica: sesiones (fecha, hora, tipo, minutos y notas), rutina y resultados del entrenador (fecha, acordes, tempo y cómo dijiste que te salió)</th><td>Guardar la copia y llevarla a tus otros dispositivos.</td></tr>
 <tr><th scope="row">Tus preferencias: nombre en la app, meta diaria, tema y registro automático</th><td>Que Akogi se vea y funcione igual en todos ellos.</td></tr>
 <tr><th scope="row">Datos técnicos: dirección IP y tipo de dispositivo o navegador, en los registros del servidor</th><td>Mantener el servicio seguro y resolver fallos.</td></tr>
 </tbody>
@@ -104,16 +116,32 @@
 <p>El uso que hace Akogi de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado. No usamos esos datos para publicidad ni para entrenar modelos de inteligencia artificial.</p>
 
 <h2 id="microphone">Micrófono</h2>
-<p>El afinador usa el micrófono solo mientras lo tienes activado. El sonido se analiza en el momento, dentro de tu dispositivo: no se graba, no se guarda y no se envía.</p>
+<p>El afinador usa el micrófono solo mientras lo tienes activado. El entrenador de cambios de la app lo usa solo durante el ejercicio, para contar los acordes que te salen, y puedes desactivarlo con «Escuchar mi guitarra». El sonido se analiza en el momento, dentro de tu dispositivo: no se graba, no se guarda y no se envía.</p>
+
+<h2 id="purchases">Compras</h2>
+<p>Akogi PRO, que añade todos los cambios del entrenador y canciones sin límite, se compra una sola vez y el pago lo gestiona Google Play. No vemos tu tarjeta ni otros datos de pago; en nuestra cuenta de Google Play solo aparecen los datos del pedido, como el producto, el precio, la fecha y el país. Akogi pregunta a Google Play si lo has comprado y guarda la respuesta en tu dispositivo.</p>
+<p>La compra queda en tu cuenta de Google Play: no la pierdes si borras tus datos o tu cuenta de Akogi.</p>
+
+<h2 id="errors">Errores y diagnóstico</h2>
+<p>Akogi no lleva herramientas de analítica, de rastreo ni de envío automático de errores. Mientras está abierta, anota en la memoria de tu dispositivo los últimos errores y las últimas secciones que usaste. Ese registro es privado: nunca se envía solo y se borra al cerrar la app.</p>
+<p>Si algo falla, puedes usar «Reportar un problema», en Ajustes → Ayuda y privacidad o en la pantalla de error. Ahí cuentas qué pasó, si quieres, y decides si incluyes los datos técnicos. Esa opción viene apagada, y puedes ver el texto exacto antes de mandarlo. Los datos técnicos son:</p>
+<ul>
+<li>la versión de Akogi, la plataforma, la versión del sistema, el tamaño de la pantalla, el idioma y el tema;</li>
+<li>los últimos errores: fecha y hora, tipo, una descripción general y en qué parte del código ocurrieron;</li>
+<li>las últimas secciones que usaste, con su fecha y hora.</li>
+</ul>
+<p>No incluyen tu nombre, tu correo, tu cuenta, tus canciones, tu rutina ni el sonido del micrófono.</p>
+<p>El reporte solo sale de tu dispositivo si lo mandas tú desde tu app de correo, o si lo copias y lo compartes. Al recibirlo por correo vemos el mensaje y tu dirección. Los usamos solo para corregir el problema y responderte, y puedes pedirnos que los borremos.</p>
+<p>Aparte de Akogi, Google Play trabaja por su cuenta: su componente de cobro puede enviar a Google datos técnicos de su propio funcionamiento, y Google Play nos muestra los fallos de quienes aceptaron, en los ajustes de Android, compartir datos de uso y diagnóstico con Google.</p>
 
 <h2 id="permissions">Permisos del teléfono</h2>
 <table>
 <thead><tr><th scope="col">Permiso</th><th scope="col">Para qué se usa</th></tr></thead>
 <tbody>
-<tr><th scope="row">Micrófono y ajustes de audio</th><td>Oír la cuerda en el afinador. Android te lo pregunta.</td></tr>
-<tr><th scope="row">Notificaciones</th><td>Recordatorios, mensajes de ánimo y resumen semanal. Android te lo pregunta.</td></tr>
-<tr><th scope="row">Alarmas exactas</th><td>Que los avisos lleguen a su hora. Es opcional y lo activas tú.</td></tr>
-<tr><th scope="row">Internet</th><td>Iniciar sesión y guardar la copia en la nube.</td></tr>
+<tr><th scope="row">Micrófono y ajustes de audio</th><td>Oír la cuerda en el afinador y tu guitarra en el entrenador. Android te lo pregunta.</td></tr>
+<tr><th scope="row">Notificaciones</th><td>Recordatorios, racha en peligro, mensajes de vuelta y resumen semanal. Android te lo pregunta.</td></tr>
+<tr><th scope="row">Compras de Google Play</th><td>Comprar Akogi PRO, si quieres. El pago lo gestiona Google Play.</td></tr>
+<tr><th scope="row">Internet y estado de la conexión</th><td>Iniciar sesión, guardar la copia en la nube y consultar la compra.</td></tr>
 <tr><th scope="row">Vibración</th><td>Marcar el pulso del metrónomo.</td></tr>
 <tr><th scope="row">Inicio automático y mantener activo el teléfono</th><td>Volver a programar los avisos cuando reinicias el teléfono.</td></tr>
 <tr><th scope="row">Credenciales y biometría</th><td>Vienen con el inicio de sesión de Google. Akogi no lee ni guarda tu huella ni tu rostro.</td></tr>
@@ -124,7 +152,7 @@
 <h2 id="sharing">Con quién se comparten</h2>
 <ul>
 <li><strong>Supabase</strong> aloja las cuentas y las copias por encargo nuestro (<a href="https://supabase.com/privacy">su política</a>).</li>
-<li><strong>Google</strong> gestiona el inicio de sesión (<a href="https://policies.google.com/privacy">su política</a>).</li>
+<li><strong>Google</strong> gestiona el inicio de sesión, las compras y el correo donde recibimos los mensajes (<a href="https://policies.google.com/privacy">su política</a>).</li>
 </ul>
 <p>Sus servidores pueden estar fuera de tu país. No compartimos tus datos con nadie más, salvo que la ley nos obligue.</p>
 
@@ -137,7 +165,7 @@
 </ul>
 
 <h2 id="retention">Cuánto tiempo los guardamos</h2>
-<p>Mientras tengas la cuenta. Al eliminarla, borramos la cuenta y su copia en la nube. Los registros técnicos y las copias de seguridad de Supabase pueden conservarse un tiempo limitado antes de borrarse.</p>
+<p>Mientras tengas la cuenta. Al eliminarla, borramos la cuenta y su copia en la nube. Los registros técnicos y las copias de seguridad de Supabase pueden conservarse un tiempo limitado antes de borrarse. Los reportes que nos mandas por correo no dependen de la cuenta: si quieres que los borremos, pídenoslo por correo.</p>
 
 <h2 id="deletion">Eliminar tu cuenta y tus datos</h2>
 <p>En la app, ve a Perfil → Ajustes → Datos → «Eliminar cuenta y datos». Si ya no tienes la app, <a href="../delete-account/">pídelo por correo</a>.</p>
